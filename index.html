@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R.M. Real Asset — Stima il valore di casa tua</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      --rm-bg: #F3F5F8;
+      --rm-surface: #FFFFFF;
+      --rm-soft: #F8FAFC;
+      --rm-border: #DCE3EC;
+      --rm-border-strong: #B8C4D4;
+      --rm-ink: #0B1628;
+      --rm-muted: #475569;
+      --rm-navy: #0F2342;
+      --rm-navy-hover: #183460;
+      --rm-gold: #B08635;
+      --rm-gold-light: #ECD08E;
+      --rm-gold-bg: #FBF6EA;
+      --rm-success: #0C7A52;
+      --rm-success-bg: #ECFDF5;
+      --rm-error: #C0183A;
+      --rm-error-bg: #FFF1F2;
+      --rm-shadow: 0 14px 36px rgba(11, 22, 40, 0.08), 0 2px 6px rgba(11, 22, 40, 0.04);
+
+      margin: 0;
+      padding: 0;
+      background: var(--rm-bg);
+      color: var(--rm-ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 20px 14px 44px;
+    }
+    @media (min-width: 640px) {
+      .container { padding: 36px 20px 56px; }
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Header */
+    .hero {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 16px 7px 8px;
+      background: var(--rm-surface);
+      border: 1px solid var(--rm-border);
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: var(--rm-navy);
+      border: 1.5px solid var(--rm-gold);
+      color: var(--rm-gold-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .brand-text {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--rm-navy);
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--rm-navy);
+      line-height: 1.2;
+    }
+    @media (min-width: 640px) {
+      .hero h1 { font-size: 34px; }
+    }
+
+    .hero p {
+      margin: 10px auto 0;
+      max-width: 500px;
+      font-size: 16px;
+      color: var(--rm-muted);
+    }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--rm-ink);
+    }
+    .trust-strip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .check {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--rm-success-bg);
+      color: var(--rm-success);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* Main Card */
+    .card {
+      background: var(--rm-surface);
+      border: 1px solid var(--rm-border);
+      border-radius: 18px;
+      box-shadow: var(--rm-shadow);
+      overflow: hidden;
+    }
+
+    /* Visual Stepper */
+    .stepper {
+      padding: 18px 20px;
+      background: var(--rm-soft);
+      border-bottom: 1px solid var(--rm-border);
+    }
+
+    .stepper-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .step-chip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--rm-muted);
+      padding: 4px 2px;
+    }
+    .step-chip.active { color: var(--rm-navy); font-weight: 800; }
+    .step-chip.done { color: var(--rm-success); }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 2px solid var(--rm-border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+      background: var(--rm-surface);
+    }
+    .step-chip.active .step-num {
+      background: var(--rm-navy);
+      border-color: var(--rm-navy);
+      color: #FFFFFF;
+    }
+    .step-chip.done .step-num {
+      background: var(--rm-success);
+      border-color: var(--rm-success);
+      color: #FFFFFF;
+    }
+
+    .step-label { display: none; }
+    @media (min-width: 480px) {
+      .step-label { display: inline; }
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--rm-border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--rm-navy), var(--rm-gold));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Step Content */
+    .step-panel {
+      padding: 24px 20px 26px;
+    }
+    @media (min-width: 640px) {
+      .step-panel { padding: 32px 34px 34px; }
+    }
+
+    .step-title {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--rm-navy);
+      line-height: 1.25;
+    }
+    .step-help {
+      margin: 0 0 22px;
+      font-size: 15px;
+      color: var(--rm-muted);
+    }
+
+    /* Form Fields */
+    .field { margin-bottom: 22px; }
+    .field:last-child { margin-bottom: 0; }
+
+    .field-label {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--rm-ink);
+      margin-bottom: 8px;
+    }
+
+    .field-hint {
+      font-size: 13px;
+      color: var(--rm-muted);
+      margin-top: 6px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"] {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 16px;
+      font-size: 16px;
+      color: var(--rm-ink);
+      background: var(--rm-surface);
+      border: 2px solid var(--rm-border);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input:focus {
+      border-color: var(--rm-navy);
+      box-shadow: 0 0 0 4px rgba(15, 35, 66, 0.10);
+    }
+    input.invalid {
+      border-color: var(--rm-error);
+      background: var(--rm-error-bg);
+    }
+
+    /* Selection Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 480px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    .grid-types {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 540px) {
+      .grid-types { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .option-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      min-height: 106px;
+      padding: 16px 12px;
+      border-radius: 14px;
+      border: 2px solid var(--rm-border);
+      background: var(--rm-surface);
+      color: var(--rm-ink);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .option-card:hover {
+      border-color: var(--rm-gold);
+      background: var(--rm-soft);
+    }
+    .option-card.selected {
+      border-color: var(--rm-navy);
+      background: var(--rm-gold-bg);
+      color: var(--rm-navy);
+      box-shadow: 0 0 0 1px var(--rm-navy);
+    }
+
+    .option-card-row {
+      flex-direction: row;
+      justify-content: flex-start;
+      text-align: left;
+      min-height: 68px;
+      padding: 14px 16px;
+      gap: 12px;
+    }
+
+    .option-sub {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--rm-muted);
+      margin-top: 2px;
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--rm-soft);
+      border: 1px solid var(--rm-border);
+      color: var(--rm-navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .option-card.selected .icon-box {
+      background: var(--rm-navy);
+      border-color: var(--rm-navy);
+      color: var(--rm-gold-light);
+    }
+
+    /* Easy Size Stepper + Slider */
+    .mq-panel {
+      background: var(--rm-soft);
+      border: 1.5px solid var(--rm-border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .mq-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .mq-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .step-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 2px solid var(--rm-border-strong);
+      background: var(--rm-surface);
+      color: var(--rm-navy);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-circle:hover { border-color: var(--rm-navy); background: var(--rm-gold-bg); }
+
+    .mq-input {
+      width: 96px !important;
+      min-height: 44px !important;
+      text-align: center;
+      font-size: 20px !important;
+      font-weight: 800;
+      padding: 6px 8px !important;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 10px;
+      accent-color: var(--rm-navy);
+      cursor: pointer;
+    }
+    .range-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--rm-muted);
+      margin-top: 6px;
+    }
+
+    /* Big Number Buttons (Camere) */
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    .room-btn {
+      min-height: 54px;
+      border-radius: 12px;
+      border: 2px solid var(--rm-border);
+      background: var(--rm-surface);
+      color: var(--rm-ink);
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .room-btn:hover { border-color: var(--rm-gold); }
+    .room-btn.selected {
+      background: var(--rm-navy);
+      border-color: var(--rm-navy);
+      color: #FFFFFF;
+    }
+
+    /* Condition pills */
+    .cond-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 520px) {
+      .cond-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .cond-btn {
+      min-height: 52px;
+      padding: 12px 10px;
+      border-radius: 12px;
+      border: 2px solid var(--rm-border);
+      background: var(--rm-surface);
+      color: var(--rm-ink);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .cond-btn:hover { border-color: var(--rm-gold); }
+    .cond-btn.selected {
+      background: var(--rm-navy);
+      border-color: var(--rm-navy);
+      color: #FFFFFF;
+    }
+
+    /* Multi-select amenities & parking */
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .amenity-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--rm-border);
+      background: var(--rm-surface);
+      color: var(--rm-ink);
+      font-size: 14px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .amenity-btn:hover {
+      border-color: var(--rm-gold);
+      background: var(--rm-soft);
+    }
+    .amenity-btn.selected {
+      border-color: var(--rm-navy);
+      background: var(--rm-gold-bg);
+      color: var(--rm-navy);
+    }
+    .amenity-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--rm-border-strong);
+      background: var(--rm-surface);
+      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+    .amenity-btn.selected .amenity-check {
+      background: var(--rm-navy);
+      border-color: var(--rm-navy);
+      color: #FFFFFF;
+    }
+
+    .parking-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 560px) {
+      .parking-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    /* Recap Banner on Step 4 */
+    .ready-banner {
+      background: linear-gradient(135deg, #0F2342 0%, #1C3A66 100%);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 18px 20px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .ready-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--rm-gold-light);
+    }
+    .ready-blur {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 6px 0;
+      filter: blur(7px);
+      user-select: none;
+    }
+    .ready-recap {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 13px;
+      color: #F1F5F9;
+    }
+
+    /* GDPR */
+    .gdpr-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--rm-soft);
+      border: 1.5px solid var(--rm-border);
+      font-size: 14px;
+      color: var(--rm-muted);
+      cursor: pointer;
+      margin-top: 16px;
+    }
+    .gdpr-box input {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--rm-navy);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .error-banner {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--rm-error-bg);
+      border: 1px solid rgba(192, 24, 58, 0.25);
+      color: var(--rm-error);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Navigation Buttons */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rm-border);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 2px solid transparent;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .btn-back {
+      background: var(--rm-surface);
+      color: var(--rm-muted);
+      border-color: var(--rm-border);
+      padding: 12px 18px;
+    }
+    .btn-back:hover { color: var(--rm-ink); border-color: var(--rm-border-strong); }
+
+    .btn-next {
+      flex: 1;
+      background: var(--rm-navy);
+      color: #FFFFFF;
+    }
+    .btn-next:hover { background: var(--rm-navy-hover); }
+
+    .btn-cta {
+      flex: 1;
+      background: var(--rm-gold);
+      color: #FFFFFF;
+    }
+    .btn-cta:hover { opacity: 0.92; }
+
+    /* Result Step */
+    .result-box {
+      background: linear-gradient(135deg, #0F2342 0%, #1B3864 100%);
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 26px 20px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .result-eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--rm-gold-light);
+    }
+    .result-price {
+      font-size: 30px;
+      font-weight: 800;
+      margin: 10px 0 6px;
+      line-height: 1.15;
+    }
+    @media (min-width: 520px) {
+      .result-price { font-size: 38px; }
+    }
+    .result-sub {
+      font-size: 15px;
+      color: #E2E8F0;
+    }
+
+    .recap-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .recap-item {
+      background: var(--rm-soft);
+      border: 1px solid var(--rm-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .recap-k { font-size: 13px; color: var(--rm-muted); }
+    .recap-v { font-size: 15px; font-weight: 700; color: var(--rm-ink); margin-top: 2px; }
+
+    .confirm-note {
+      background: var(--rm-success-bg);
+      border: 1.5px solid rgba(12, 122, 82, 0.25);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 15px;
+      color: var(--rm-ink);
+      margin-bottom: 18px;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    @media (min-width: 520px) {
+      .result-actions { flex-direction: row; }
+    }
+
+    /* Collapsible Admin Preview */
+    details.dev-details {
+      margin-top: 22px;
+      border: 1.5px dashed var(--rm-border-strong);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: var(--rm-soft);
+      font-size: 13px;
+    }
+    details.dev-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--rm-navy);
+      list-style: none;
+    }
+    details.dev-details pre {
+      background: var(--rm-surface);
+      border: 1px solid var(--rm-border);
+      border-radius: 8px;
+      padding: 10px;
+      overflow-x: auto;
+      font-size: 12px;
+      margin: 10px 0;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--rm-muted);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header class="hero">
+      <div class="brand-badge">
+        <span class="brand-mark">RM</span>
+        <span class="brand-text">R.M. Real Asset</span>
+      </div>
+      <h1>Scopri quanto vale casa tua</h1>
+      <p>Rispondi a 4 semplici domande e ricevi subito una stima indicativa gratuita del tuo immobile.</p>
+      <div class="trust-strip">
+        <span><i class="check">✓</i> Gratuito</span>
+        <span><i class="check">✓</i> 1 minuto</span>
+        <span><i class="check">✓</i> Senza impegno</span>
+      </div>
+    </header>
+
+    <!-- Funnel Card -->
+    <main class="card">
+
+      <!-- Stepper -->
+      <div class="stepper" id="stepper">
+        <div class="stepper-row">
+          <div class="step-chip active" id="chip-1"><span class="step-num">1</span><span class="step-label">Dove</span></div>
+          <div class="step-chip" id="chip-2"><span class="step-num">2</span><span class="step-label">Tipologia</span></div>
+          <div class="step-chip" id="chip-3"><span class="step-num">3</span><span class="step-label">Spazi</span></div>
+          <div class="step-chip" id="chip-4"><span class="step-num">4</span><span class="step-label">Stima</span></div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill" style="width: 25%;"></div>
+        </div>
+      </div>
+
+      <!-- STEP 1: DOVE VENDE CASA -->
+      <section class="step-panel" id="step-1">
+        <h2 class="step-title">1. Dove si trova casa tua?</h2>
+        <p class="step-help">Specifica comune, quartiere/zona e indirizzo esatto (es. utile quando la stessa via esiste in più quartieri).</p>
+
+        <div class="grid-2" style="margin-bottom: 14px;">
+          <div class="field" style="margin-bottom: 0;">
+            <label class="field-label" for="f-comune">Comune / Città *</label>
+            <input id="f-comune" type="text" placeholder="Es. Napoli, Caserta, Pozzuoli..." autocomplete="address-level2" />
+          </div>
+          <div class="field" style="margin-bottom: 0;">
+            <label class="field-label" for="f-quartiere">Quartiere / Zona *</label>
+            <input id="f-quartiere" type="text" list="quartieri-suggeriti" placeholder="Es. Fuorigrotta, Vomero, Secondigliano..." />
+            <datalist id="quartieri-suggeriti">
+              <option value="Posillipo / Marechiaro"></option>
+              <option value="Chiaia / Mergellina / San Ferdinando"></option>
+              <option value="Vomero"></option>
+              <option value="Arenella"></option>
+              <option value="Rione Alto / Camaldoli"></option>
+              <option value="Colli Aminei"></option>
+              <option value="Centro Storico / Toledo / Monteoliveto"></option>
+              <option value="Centro Direzionale / Piazza Garibaldi"></option>
+              <option value="Fuorigrotta"></option>
+              <option value="Bagnoli / Agnano"></option>
+              <option value="Soccavo / Pianura"></option>
+              <option value="Materdei / Sanità / Capodimonte"></option>
+              <option value="San Carlo all'Arena / Piazza Cavour"></option>
+              <option value="Secondigliano / Capodichino"></option>
+              <option value="Scampia / Piscinola / Chiaiano"></option>
+              <option value="Ponticelli / Barra / San Giovanni a Teduccio"></option>
+              <option value="Caserta Centro"></option>
+              <option value="Caserta — Parco Cerasole / Centurano / Tuoro"></option>
+            </datalist>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 20px;">
+          <div class="field" style="margin-bottom: 0;">
+            <label class="field-label" for="f-indirizzo">Indirizzo (via e civico) *</label>
+            <input id="f-indirizzo" type="text" placeholder="Es. Via Abate Desiderio 14" autocomplete="street-address" />
+          </div>
+          <div class="field" style="margin-bottom: 0;">
+            <label class="field-label" for="f-cap">CAP (consigliato)</label>
+            <input id="f-cap" type="text" inputmode="numeric" maxlength="5" placeholder="Es. 80125 o 80144" autocomplete="postal-code" />
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Contesto della via nel quartiere</span>
+          <div class="grid-2" id="zona-group">
+            <button type="button" class="option-card option-card-row" data-zona="pregio">
+              <span><strong>Tratto di pregio / Signorile</strong><span class="option-sub">Vie più richieste o panoramiche</span></span>
+            </button>
+            <button type="button" class="option-card option-card-row selected" data-zona="centro">
+              <span><strong>Centrale / Ben servito</strong><span class="option-sub">Negozi, metro e servizi a piedi</span></span>
+            </button>
+            <button type="button" class="option-card option-card-row" data-zona="semicentro">
+              <span><strong>Residenziale ordinario</strong><span class="option-sub">Contesto tranquillo nella media</span></span>
+            </button>
+            <button type="button" class="option-card option-card-row" data-zona="periferia">
+              <span><strong>Secondario / Periferico</strong><span class="option-sub">Tratto meno servito o decentrato</span></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="error-banner hidden" id="err-1"></div>
+
+        <div class="nav-bar">
+          <button type="button" class="btn btn-next" id="next-1">Continua →</button>
+        </div>
+      </section>
+
+      <!-- STEP 2: TIPOLOGIA -->
+      <section class="step-panel hidden" id="step-2">
+        <h2 class="step-title">2. Che tipo di immobile vuoi vendere?</h2>
+        <p class="step-help">Tocca la scheda che corrisponde a casa tua.</p>
+
+        <div class="grid-types" id="tipo-group">
+          <button type="button" class="option-card selected" data-tipo="Appartamento">
+            <span class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><path d="M9 22v-4h6v4"></path><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"></path></svg>
+            </span>
+            <span>Appartamento</span>
+          </button>
+
+          <button type="button" class="option-card" data-tipo="Villa / Villetta">
+            <span class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path><path d="M9 21v-6h6v6"></path></svg>
+            </span>
+            <span>Villa / Villetta</span>
+          </button>
+
+          <button type="button" class="option-card" data-tipo="Attico / Mansarda">
+            <span class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 9 22 9 12 2"></polygon><rect x="4" y="9" width="16" height="12"></rect></svg>
+            </span>
+            <span>Attico</span>
+          </button>
+
+          <button type="button" class="option-card" data-tipo="Casa Indipendente">
+            <span class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12 12 4l10 8"></path><path d="M4 10v10h16V10"></path><rect x="10" y="14" width="4" height="6"></rect></svg>
+            </span>
+            <span>Casa indipendente</span>
+          </button>
+
+          <button type="button" class="option-card" data-tipo="Loft / Rustico">
+            <span class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 10h18M9 4v16"></path></svg>
+            </span>
+            <span>Loft / Rustico</span>
+          </button>
+
+          <button type="button" class="option-card" data-tipo="Locale Commerciale">
+            <span class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"></path><path d="M5 21V7l8-4v18"></path><path d="M19 21V11l-6-4"></path></svg>
+            </span>
+            <span>Commerciale</span>
+          </button>
+        </div>
+
+        <div class="nav-bar">
+          <button type="button" class="btn btn-back" id="back-2">← Indietro</button>
+          <button type="button" class="btn btn-next" id="next-2">Continua →</button>
+        </div>
+      </section>
+
+      <!-- STEP 3: METRATURA, CAMERE, CONDIZIONI -->
+      <section class="step-panel hidden" id="step-3">
+        <h2 class="step-title">3. Quanto è grande e quante camere ha?</h2>
+        <p class="step-help">Anche una misura approssimativa va benissimo.</p>
+
+        <div class="field">
+          <label class="field-label" for="f-mq-num">Metratura (metri quadrati) *</label>
+          <div class="mq-panel">
+            <div class="mq-top">
+              <span style="font-size:14px; color:var(--rm-muted); font-weight:600;">Superficie stimata</span>
+              <div class="mq-stepper">
+                <button type="button" class="step-circle" id="mq-minus" aria-label="Diminuisci di 5 mq">−</button>
+                <input id="f-mq-num" type="number" min="15" max="1000" step="5" value="95" class="mq-input mono" />
+                <button type="button" class="step-circle" id="mq-plus" aria-label="Aumenta di 5 mq">+</button>
+                <span style="font-weight:800; color:var(--rm-navy);">mq</span>
+              </div>
+            </div>
+            <input id="f-mq-range" type="range" min="25" max="350" step="5" value="95" />
+            <div class="range-labels">
+              <span>25 mq</span>
+              <span>150 mq</span>
+              <span>350+ mq</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Numero di camere *</span>
+          <div class="rooms-grid" id="camere-group">
+            <button type="button" class="room-btn" data-camere="1">1</button>
+            <button type="button" class="room-btn selected" data-camere="2">2</button>
+            <button type="button" class="room-btn" data-camere="3">3</button>
+            <button type="button" class="room-btn" data-camere="4">4</button>
+            <button type="button" class="room-btn" data-camere="5+">5+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">In che condizioni è l'immobile?</span>
+          <div class="cond-grid" id="stato-group">
+            <button type="button" class="cond-btn" data-stato="Da ristrutturare">Da ristrutturare</button>
+            <button type="button" class="cond-btn selected" data-stato="Buono stato">Buono stato</button>
+            <button type="button" class="cond-btn" data-stato="Ristrutturato / Nuovo">Ristrutturato / Nuovo</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Dotazioni presenti (tocca quelle presenti, lascia spente le assenti)</span>
+          <div class="amenities-grid" id="dotazioni-group">
+            <button type="button" class="amenity-btn selected" data-amenity="ascensore" aria-pressed="true">
+              <span class="amenity-check">✓</span>
+              <span>Ascensore</span>
+            </button>
+            <button type="button" class="amenity-btn selected" data-amenity="riscaldamento" aria-pressed="true">
+              <span class="amenity-check">✓</span>
+              <span>Riscaldamento</span>
+            </button>
+            <button type="button" class="amenity-btn" data-amenity="terrazzo" aria-pressed="false">
+              <span class="amenity-check">✓</span>
+              <span>Terrazzo</span>
+            </button>
+            <button type="button" class="amenity-btn" data-amenity="portineria" aria-pressed="false">
+              <span class="amenity-check">✓</span>
+              <span>Servizio portineria</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Box o posto auto</span>
+          <div class="parking-grid" id="parcheggio-group">
+            <button type="button" class="cond-btn selected" data-parking="Assente">Assente</button>
+            <button type="button" class="cond-btn" data-parking="Posto auto scoperto">Posto scoperto</button>
+            <button type="button" class="cond-btn" data-parking="Posto auto coperto">Posto coperto</button>
+            <button type="button" class="cond-btn" data-parking="Box auto privato">Box auto</button>
+          </div>
+        </div>
+
+        <div class="error-banner hidden" id="err-3"></div>
+
+        <div class="nav-bar">
+          <button type="button" class="btn btn-back" id="back-3">← Indietro</button>
+          <button type="button" class="btn btn-next" id="next-3">Calcola la stima →</button>
+        </div>
+      </section>
+
+      <!-- STEP 4: DATI UTENTE -->
+      <section class="step-panel hidden" id="step-4">
+        <div class="ready-banner">
+          <div class="ready-kicker">La tua valutazione è pronta</div>
+          <div class="ready-blur mono" aria-hidden="true">€ 210.000 — € 240.000</div>
+          <div class="ready-recap" id="ready-recap">Appartamento · 95 mq · 2 camere</div>
+        </div>
+
+        <h2 class="step-title">4. Dove ti inviamo la valutazione?</h2>
+        <p class="step-help">Inserisci i tuoi dati per vedere subito il risultato sullo schermo.</p>
+
+        <form id="lead-form" novalidate>
+          <div class="field">
+            <label class="field-label" for="f-nome">Nome e Cognome *</label>
+            <input id="f-nome" type="text" placeholder="Es. Marco Bianchi" autocomplete="name" required />
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label" for="f-email">La tua Email *</label>
+              <input id="f-email" type="email" placeholder="esempio@email.it" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label class="field-label" for="f-tel">Numero di telefono *</label>
+              <input id="f-tel" type="tel" placeholder="333 123 4567" autocomplete="tel" required />
+            </div>
+          </div>
+
+          <label class="gdpr-box">
+            <input id="f-gdpr" type="checkbox" required />
+            <span>
+              Acconsento al trattamento dei dati da parte di <strong>R.M. Real Asset</strong> per ricevere la valutazione richiesta secondo la <a id="privacy-link" href="#privacy" style="color:var(--rm-navy); font-weight:700;">Privacy Policy</a>. *
+            </span>
+          </label>
+
+          <div class="error-banner hidden" id="err-4"></div>
+
+          <div class="nav-bar">
+            <button type="button" class="btn btn-back" id="back-4">← Indietro</button>
+            <button type="submit" class="btn btn-cta" id="btn-submit">Mostra la valutazione →</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- STEP 5: RISULTATO -->
+      <section class="step-panel hidden" id="step-5">
+        <div class="result-box">
+          <div class="result-eyebrow">Valore stimato del tuo immobile</div>
+          <div class="result-price mono" id="res-range">€ 190.000 — € 220.000</div>
+          <div class="result-sub" id="res-mid">Stima media: <strong>€ 205.000</strong> (€ 2.158/mq)</div>
+          <div id="res-fonte" style="margin-top:10px; font-size:12.5px; color:#CBD5E1;"></div>
+        </div>
+
+        <div class="recap-grid">
+          <div class="recap-item">
+            <div class="recap-k">Comune e Quartiere</div>
+            <div class="recap-v" id="sum-loc">-</div>
+          </div>
+          <div class="recap-item">
+            <div class="recap-k">Indirizzo</div>
+            <div class="recap-v" id="sum-ind">-</div>
+          </div>
+          <div class="recap-item">
+            <div class="recap-k">Tipologia e Spazi</div>
+            <div class="recap-v" id="sum-tipo">-</div>
+          </div>
+          <div class="recap-item">
+            <div class="recap-k">Dotazioni e Parcheggio</div>
+            <div class="recap-v" id="sum-dotazioni" style="font-size:13.5px;">-</div>
+          </div>
+        </div>
+
+        <div class="confirm-note">
+          Grazie <strong id="res-nome"></strong>! Questa è una stima indicativa parametrica basata sulle fasce OMI — Agenzia delle Entrate e sui valori medi di mercato del quartiere indicato. Per una <strong>valutazione commerciale puntuale</strong> (piano, esposizione, stato del fabbricato e comparabili venduti nella tua via), un consulente <strong>R.M. Real Asset</strong> ti ricontatterà senza impegno.
+        </div>
+
+        <div class="error-banner hidden" id="email-alert" style="margin-bottom: 16px;"></div>
+
+        <div class="result-actions">
+          <a id="btn-wa-cta" href="#" target="_blank" rel="noopener" class="btn btn-next">
+            Fissa valutazione gratuita su WhatsApp
+          </a>
+          <button type="button" class="btn btn-back" id="btn-restart">Calcola un altro immobile</button>
+        </div>
+
+        <!-- Area tecnica richiudibile (disattivabile con CONFIG.SHOW_TEST_PREVIEW = false) -->
+        <details class="dev-details hidden" id="dev-panel">
+          <summary>Area tecnica: verifica dati lead raccolti (<span id="webhook-status">Modalità test</span>)</summary>
+          <pre class="mono" id="dev-json"></pre>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn btn-back" id="btn-dl-leads" style="min-height:38px; padding:6px 12px; font-size:13px;">Scarica lead (.csv)</button>
+            <button type="button" class="btn btn-back" id="btn-copy-json" style="min-height:38px; padding:6px 12px; font-size:13px;">Copia dati</button>
+          </div>
+        </details>
+      </section>
+
+    </main>
+
+    <p class="footer">
+      © R.M. Real Asset · Valutazione online indicativa gratuita.
+    </p>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAZIONE — R.M. REAL ASSET
+    // =========================================================================
+    const CONFIG = {
+      BRAND_NAME: 'R.M. Real Asset',
+      // Email gratuita diretta (tramite FormSubmit.co, 100% gratis e senza server/abbonamenti)
+      // Al primo invio riceverai una mail di attivazione su questo indirizzo: clicca "Activate Form" una sola volta.
+      NOTIFICATION_EMAIL: 'raffaele.marruocco@gmail.com',
+      // Opzionale: Webhook aggiuntivo (es. Zapier / CRM)
+      WEBHOOK_URL: '',
+      // Numero WhatsApp con prefisso senza + (es. '393331234567')
+      WHATSAPP_NUMBER: '393341435692',
+      PRIVACY_URL: '#privacy',
+      // Imposta false quando pubblichi sulla landing page reale
+      SHOW_TEST_PREVIEW: false,
+      // Valori medi indicativi €/mq di fallback quando il comune/quartiere non è in tabella specifica
+      BASE_PRICE_SQM: {
+        pregio: 3300,
+        centro: 2500,
+        semicentro: 1950,
+        periferia: 1450
+      }
+    };
+
+    // =========================================================================
+    // TABELLA QUOTAZIONI PER QUARTIERE / MICROZONA (€/mq stato normale)
+    // Calibrata su fasce OMI (Agenzia delle Entrate) e valori medi di mercato
+    // =========================================================================
+    const MICROZONE_QUOTES = [
+      // NAPOLI — Quartieri e CAP
+      { keys: ['posillipo', 'marechiaro', 'petrarca', 'manzoni', '80123'], sqm: 5100, label: 'Napoli — Macroarea Posillipo / Marechiaro' },
+      { keys: ['chiaia', 'mergellina', 'san ferdinando', 'caracciolo', 'monte di dio', '80121', '80122'], sqm: 4700, label: 'Napoli — Macroarea Chiaia / Mergellina / S. Ferdinando' },
+      { keys: ['vomero', 'scarlatti', 'cilea', 'morghen', 'bernini', 'vanvitelli', '80127', '80129'], sqm: 4400, label: 'Napoli — Quartiere Vomero' },
+      { keys: ['arenella', 'medaglie d\'oro', 'muzii', '80128'], sqm: 3950, label: 'Napoli — Quartiere Arenella' },
+      { keys: ['rione alto', 'camaldoli', 'policlinico', '80131'], sqm: 3200, label: 'Napoli — Rione Alto / Camaldoli' },
+      { keys: ['colli aminei'], sqm: 3050, label: 'Napoli — Colli Aminei' },
+      { keys: ['centro storico', 'toledo', 'monteoliveto', 'decumani', 'plebiscito', 'santa lucia', '80132', '80133', '80134', '80138'], sqm: 3300, label: 'Napoli — Centro Storico / Toledo' },
+      { keys: ['fuorigrotta', 'leopardi', 'diocleziano', '80125'], sqm: 2800, label: 'Napoli — Quartiere Fuorigrotta' },
+      { keys: ['bagnoli', 'agnano', 'coroglio', '80124'], sqm: 2550, label: 'Napoli — Bagnoli / Agnano' },
+      { keys: ['materdei', 'capodimonte', 'salvator rosa', '80135', '80136'], sqm: 2400, label: 'Napoli — Materdei / Capodimonte' },
+      { keys: ['san carlo all\'arena', 'sanita', 'sanità', 'foria', 'piazza cavour', '80137'], sqm: 2200, label: 'Napoli — San Carlo all\'Arena / Sanità' },
+      { keys: ['soccavo', 'pianura', 'traiano', 'epomeo', '80126'], sqm: 2150, label: 'Napoli — Soccavo / Pianura' },
+      { keys: ['centro direzionale', 'piazza garibaldi', 'corso lucci', 'poggioreale', 'arenaccia', '80142', '80143'], sqm: 2150, label: 'Napoli — Centro Direzionale / Garibaldi / Arenaccia' },
+      { keys: ['secondigliano', 'capodichino', 'rione kennedy', 'berlingieri', '80144'], sqm: 1650, label: 'Napoli — Secondigliano / Capodichino' },
+      { keys: ['scampia', 'piscinola', 'chiaiano', 'miano', '80145'], sqm: 1600, label: 'Napoli — Area Nord (Scampia / Piscinola / Chiaiano)' },
+      { keys: ['ponticelli', 'barra', 'san giovanni a teduccio', '80146', '80147'], sqm: 1550, label: 'Napoli — Area Est (Ponticelli / Barra / S. Giovanni)' },
+
+      // PROVINCIA DI NAPOLI & CASERTA
+      { keys: ['caserta centro', 'corso trieste', 'via mazzini'], sqm: 2150, label: 'Caserta — Zona Centrale' },
+      { keys: ['parco cerasole', 'centurano', 'tuoro', 'san benedetto', 'falciano', 'briano'], sqm: 1850, label: 'Caserta — Zona Residenziale / Semicentro' },
+      { keys: ['aversa'], sqm: 1980, label: 'Comune di Aversa' },
+      { keys: ['pozzuoli', 'arco felice', 'lucrino'], sqm: 2650, label: 'Comune di Pozzuoli' },
+      { keys: ['portici', 'san giorgio a cremano'], sqm: 2450, label: 'Area Vesuviana Costiera (Portici / S. Giorgio)' },
+      { keys: ['vomero', 'chiaia'], sqm: 4500, label: 'Napoli — Area Collinare/Pregio' },
+      { keys: ['giugliano', 'marano', 'quarto', 'qualiano', 'villaricca', 'mugnano'], sqm: 1680, label: 'Area Nord / Giuglianese' },
+      { keys: ['casoria', 'afragola', 'pomigliano', 'casalnuovo', 'acerra'], sqm: 1620, label: 'Area Metropolitana Nord-Est Napoli' },
+      { keys: ['torre del greco', 'ercolano', 'castellammare'], sqm: 2100, label: 'Fascia Costiera Vesuviana' }
+    ];
+
+    // Moltiplicatore di contesto della singola via quando il quartiere è già stato riconosciuto
+    const STREET_CONTEXT_FACTOR = {
+      pregio: 1.12,
+      centro: 1.03,
+      semicentro: 0.98,
+      periferia: 0.90
+    };
+
+    const CITY_MULTIPLIERS = {
+      milano: 1.95, roma: 1.45, firenze: 1.55, venezia: 1.65, bologna: 1.35,
+      napoli: 1.12, torino: 0.92, genova: 0.85, verona: 1.05, padova: 1.00,
+      bari: 0.95, palermo: 0.72, catania: 0.70, salerno: 0.98, caserta: 0.78,
+      monza: 1.25, brescia: 0.95, bergamo: 1.00, parma: 0.95, rimini: 1.15
+    };
+
+    const TYPE_MULTIPLIERS = {
+      'Appartamento': 1.00,
+      'Villa / Villetta': 1.14,
+      'Attico / Mansarda': 1.16,
+      'Casa Indipendente': 1.06,
+      'Loft / Rustico': 0.98,
+      'Locale Commerciale': 0.92
+    };
+
+    const CONDITION_MULTIPLIERS = {
+      'Da ristrutturare': 0.80,
+      'Buono stato': 1.00,
+      'Ristrutturato / Nuovo': 1.18
+    };
+
+    // Coefficienti correttivi dotazioni (presenza / assenza rispetto a un immobile standard dotato di ascensore e riscaldamento)
+    const AMENITY_DELTAS = {
+      ascensore:      { present:  0.03, absent: -0.10 }, // Assenza ascensore penalizza (-10%), presenza +3%
+      riscaldamento:  { present:  0.02, absent: -0.05 }, // Assenza impianto riscaldamento -5%, presenza +2%
+      terrazzo:       { present:  0.08, absent:  0.00 }, // Presenza terrazzo a livello / copertura +8%
+      portineria:     { present:  0.04, absent:  0.00 }  // Servizio di portineria / vigilanza +4%
+    };
+
+    // Valore pertinenza parcheggio: quota percentuale sul valore + valore minimo/equivalente rapportato alla zona (mq ragguagliati)
+    const PARKING_FACTORS = {
+      'Assente':             { pct: -0.02, eqSqm: 0  }, // Lieve penalità in contesti urbani senza posto auto
+      'Posto auto scoperto': { pct:  0.02, eqSqm: 4  }, // Posto scoperto
+      'Posto auto coperto':  { pct:  0.03, eqSqm: 6  }, // Posto coperto
+      'Box auto privato':    { pct:  0.04, eqSqm: 10 }  // Box auto chiuso (pertinenza di maggior valore)
+    };
+
+    const formState = {
+      step: 1,
+      comune: '',
+      quartiere: '',
+      indirizzo: '',
+      cap: '',
+      localita: '',
+      zona: 'centro',
+      tipologia: 'Appartamento',
+      metratura: 95,
+      camere: '2',
+      stato: 'Buono stato',
+      dotazioni: {
+        ascensore: true,
+        riscaldamento: true,
+        terrazzo: false,
+        portineria: false
+      },
+      parcheggio: 'Assente',
+      nome_cognome: '',
+      email: '',
+      telefono: ''
+    };
+
+    function formatDotazioniSummary() {
+      const labels = {
+        ascensore: 'Ascensore',
+        riscaldamento: 'Riscaldamento',
+        terrazzo: 'Terrazzo',
+        portineria: 'Portineria'
+      };
+      const presenti = Object.entries(formState.dotazioni)
+        .filter(([, v]) => v)
+        .map(([k]) => labels[k]);
+      const assenti = Object.entries(formState.dotazioni)
+        .filter(([, v]) => !v)
+        .map(([k]) => labels[k]);
+      return {
+        presentiStr: presenti.length ? presenti.join(', ') : 'Nessuna',
+        assentiStr: assenti.length ? assenti.join(', ') : 'Nessuna',
+        compactStr: `${presenti.length ? presenti.join(', ') : 'Nessuna dotazione extra'} · Parcheggio: ${formState.parcheggio}`
+      };
+    }
+
+    const capturedLeads = [];
+    const $ = (id) => document.getElementById(id);
+    const fmtEUR = (n) => '€ ' + (Math.round(n / 1000) * 1000).toLocaleString('it-IT');
+
+    $('privacy-link').href = CONFIG.PRIVACY_URL;
+
+    function showError(id, msg) {
+      const el = $(id);
+      if (!msg) {
+        el.textContent = '';
+        el.classList.add('hidden');
+      } else {
+        el.textContent = msg;
+        el.classList.remove('hidden');
+      }
+    }
+
+    function goToStep(stepNum) {
+      formState.step = stepNum;
+      [1, 2, 3, 4, 5].forEach(n => $(`step-${n}`).classList.toggle('hidden', n !== stepNum));
+
+      const isDone = stepNum === 5;
+      $('stepper').classList.toggle('hidden', isDone);
+      if (!isDone) {
+        const pctMap = { 1: 25, 2: 50, 3: 75, 4: 95 };
+        $('progress-fill').style.width = `${pctMap[stepNum]}%`;
+        [1, 2, 3, 4].forEach(n => {
+          const chip = $(`chip-${n}`);
+          chip.classList.remove('active', 'done');
+          const numEl = chip.querySelector('.step-num');
+          if (n < stepNum) {
+            chip.classList.add('done');
+            numEl.textContent = '✓';
+          } else if (n === stepNum) {
+            chip.classList.add('active');
+            numEl.textContent = String(n);
+          } else {
+            numEl.textContent = String(n);
+          }
+        });
+      }
+
+      if (stepNum === 4) {
+        const camTxt = formState.camere === '1' ? '1 camera' : `${formState.camere} camere`;
+        $('ready-recap').textContent = `${formState.tipologia} · ${formState.metratura} mq · ${camTxt} · ${formState.comune} (${formState.quartiere})`;
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function calculateValuation() {
+      const searchStr = `${formState.quartiere} ${formState.cap} ${formState.comune}`.toLowerCase();
+      let baseSqm = 0;
+      let fonteLabel = '';
+
+      // 1. Ricerca prioritaria per Quartiere / Microzona / CAP (risolve casi come Via Abate Desiderio: Fuorigrotta vs Secondigliano)
+      for (const mz of MICROZONE_QUOTES) {
+        if (mz.keys.some(k => searchStr.includes(k))) {
+          baseSqm = mz.sqm * (STREET_CONTEXT_FACTOR[formState.zona] || 1);
+          fonteLabel = `Riferimento microzona: ${mz.label} (fasce OMI / valori medi di mercato)`;
+          break;
+        }
+      }
+
+      // 2. Fallback per Comune generico + fascia zona selezionata
+      if (!baseSqm) {
+        baseSqm = CONFIG.BASE_PRICE_SQM[formState.zona] || 2200;
+        const cityLower = formState.comune.toLowerCase();
+        for (const [city, mult] of Object.entries(CITY_MULTIPLIERS)) {
+          if (cityLower.includes(city)) {
+            baseSqm *= mult;
+            break;
+          }
+        }
+        fonteLabel = `Riferimento parametrico: ${formState.comune} — ${formState.quartiere}`;
+      }
+
+      const sqm = Math.max(15, Number(formState.metratura) || 80);
+      const sizeFactor = sqm < 55 ? 1.06 : sqm > 180 ? 0.94 : 1.00;
+
+      // 3. Coefficiente dotazioni (ascensore, riscaldamento, terrazzo, portineria) + parcheggio
+      const isIndependent = formState.tipologia === 'Villa / Villetta' || formState.tipologia === 'Casa Indipendente';
+      let amenityDelta = 0;
+      for (const [key, rule] of Object.entries(AMENITY_DELTAS)) {
+        const hasIt = Boolean(formState.dotazioni[key]);
+        // Per ville/case indipendenti l'assenza di ascensore o portineria non penalizza come in condominio
+        if (!hasIt && isIndependent && (key === 'ascensore' || key === 'portineria')) {
+          continue;
+        }
+        amenityDelta += hasIt ? rule.present : rule.absent;
+      }
+
+      const parkRule = PARKING_FACTORS[formState.parcheggio] || PARKING_FACTORS['Assente'];
+      const totalFeatureFactor = Math.max(0.75, Math.min(1.32, 1 + amenityDelta + parkRule.pct));
+
+      const unitPriceSqm = baseSqm * (TYPE_MULTIPLIERS[formState.tipologia] || 1) * (CONDITION_MULTIPLIERS[formState.stato] || 1) * sizeFactor * totalFeatureFactor;
+      const parkingCapitalValue = baseSqm * parkRule.eqSqm;
+      const mid = (unitPriceSqm * sqm) + parkingCapitalValue;
+      const effectiveEuroMq = mid / sqm;
+
+      return {
+        stima_min: Math.round((mid * 0.92) / 1000) * 1000,
+        stima_media: Math.round(mid / 1000) * 1000,
+        stima_max: Math.round((mid * 1.08) / 1000) * 1000,
+        euro_mq: Math.round(effectiveEuroMq),
+        coeff_dotazioni: Number(totalFeatureFactor.toFixed(3)),
+        fonte: fonteLabel
+      };
+    }
+
+    function bindGroup(containerId, attr, onSelect, autoNextStep) {
+      const container = $(containerId);
+      container.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          container.querySelectorAll('button').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          onSelect(btn.getAttribute(attr));
+          if (autoNextStep) {
+            setTimeout(() => goToStep(autoNextStep), 180);
+          }
+        });
+      });
+    }
+
+    bindGroup('zona-group', 'data-zona', (v) => { formState.zona = v; });
+    bindGroup('tipo-group', 'data-tipo', (v) => { formState.tipologia = v; }, 3);
+    bindGroup('camere-group', 'data-camere', (v) => { formState.camere = v; });
+    bindGroup('stato-group', 'data-stato', (v) => { formState.stato = v; });
+    bindGroup('parcheggio-group', 'data-parking', (v) => { formState.parcheggio = v; });
+
+    // Multi-select toggle per dotazioni (ascensore, terrazzo, riscaldamento, portineria)
+    $('dotazioni-group').querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-amenity');
+        formState.dotazioni[key] = !formState.dotazioni[key];
+        btn.classList.toggle('selected', formState.dotazioni[key]);
+        btn.setAttribute('aria-pressed', String(formState.dotazioni[key]));
+      });
+    });
+
+    // Metratura sync + +/- buttons
+    function setMq(val) {
+      const clean = Math.max(15, Math.min(1000, Math.round(Number(val) || 0)));
+      formState.metratura = clean;
+      $('f-mq-num').value = clean;
+      $('f-mq-range').value = Math.max(25, Math.min(350, clean));
+    }
+
+    $('f-mq-range').addEventListener('input', (e) => setMq(e.target.value));
+    $('f-mq-num').addEventListener('input', (e) => {
+      const v = Number(e.target.value);
+      if (v > 0) {
+        formState.metratura = v;
+        $('f-mq-range').value = Math.max(25, Math.min(350, v));
+      }
+    });
+    $('mq-minus').addEventListener('click', () => setMq(formState.metratura - 5));
+    $('mq-plus').addEventListener('click', () => setMq(formState.metratura + 5));
+
+    // Step navigation
+    $('next-1').addEventListener('click', () => {
+      const comune = $('f-comune').value.trim();
+      const quartiere = $('f-quartiere').value.trim();
+      const indirizzo = $('f-indirizzo').value.trim();
+      const cap = $('f-cap').value.trim();
+
+      ['f-comune', 'f-quartiere', 'f-indirizzo'].forEach(id => $(id).classList.remove('invalid'));
+
+      if (comune.length < 2) {
+        showError('err-1', 'Inserisci il comune o la città in cui si trova casa tua.');
+        $('f-comune').classList.add('invalid');
+        $('f-comune').focus();
+        return;
+      }
+      if (quartiere.length < 2) {
+        showError('err-1', 'Specifica il quartiere o la zona (es. Fuorigrotta, Secondigliano, Vomero, Centro...).');
+        $('f-quartiere').classList.add('invalid');
+        $('f-quartiere').focus();
+        return;
+      }
+      if (indirizzo.length < 3) {
+        showError('err-1', 'Inserisci anche l\'indirizzo (via e numero civico).');
+        $('f-indirizzo').classList.add('invalid');
+        $('f-indirizzo').focus();
+        return;
+      }
+
+      showError('err-1', '');
+      formState.comune = comune;
+      formState.quartiere = quartiere;
+      formState.indirizzo = indirizzo;
+      formState.cap = cap;
+      formState.localita = `${comune} (${quartiere}) — ${indirizzo}${cap ? ' · ' + cap : ''}`;
+      goToStep(2);
+    });
+
+    ['f-comune', 'f-quartiere', 'f-indirizzo', 'f-cap'].forEach(id => {
+      $(id).addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); $('next-1').click(); }
+      });
+    });
+
+    $('back-2').addEventListener('click', () => goToStep(1));
+    $('next-2').addEventListener('click', () => goToStep(3));
+    $('back-3').addEventListener('click', () => goToStep(2));
+
+    $('next-3').addEventListener('click', () => {
+      const mq = Number($('f-mq-num').value);
+      if (!mq || mq < 15) {
+        showError('err-3', 'Inserisci una metratura valida (almeno 15 mq).');
+        $('f-mq-num').focus();
+        return;
+      }
+      showError('err-3', '');
+      formState.metratura = mq;
+      goToStep(4);
+    });
+
+    $('back-4').addEventListener('click', () => goToStep(3));
+
+    // Submit Lead
+    $('lead-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const nome = $('f-nome').value.trim();
+      const email = $('f-email').value.trim();
+      const tel = $('f-tel').value.trim();
+      const gdpr = $('f-gdpr').checked;
+
+      ['f-nome', 'f-email', 'f-tel'].forEach(id => $(id).classList.remove('invalid'));
+
+      if (nome.length < 3 || !nome.includes(' ')) {
+        showError('err-4', 'Inserisci sia il nome che il cognome.');
+        $('f-nome').classList.add('invalid');
+        $('f-nome').focus();
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showError('err-4', 'Controlla l\'indirizzo email: sembra incompleto.');
+        $('f-email').classList.add('invalid');
+        $('f-email').focus();
+        return;
+      }
+      if (tel.replace(/\D/g, '').length < 8) {
+        showError('err-4', 'Inserisci un numero di telefono valido.');
+        $('f-tel').classList.add('invalid');
+        $('f-tel').focus();
+        return;
+      }
+      if (!gdpr) {
+        showError('err-4', 'Spunta la casella Privacy Policy per visualizzare la valutazione.');
+        return;
+      }
+
+      showError('err-4', '');
+      formState.nome_cognome = nome;
+      formState.email = email;
+      formState.telefono = tel;
+
+      const val = calculateValuation();
+      const dotSummary = formatDotazioniSummary();
+
+      const payload = {
+        brand: CONFIG.BRAND_NAME,
+        data_ora: new Date().toISOString(),
+        nome_cognome: formState.nome_cognome,
+        email: formState.email,
+        telefono: formState.telefono,
+        comune: formState.comune,
+        quartiere_zona: formState.quartiere,
+        indirizzo: formState.indirizzo,
+        cap: formState.cap,
+        dove_vende: formState.localita,
+        contesto_via: formState.zona,
+        tipologia: formState.tipologia,
+        metratura_mq: formState.metratura,
+        numero_camere: formState.camere,
+        stato_immobile: formState.stato,
+        ascensore: formState.dotazioni.ascensore ? 'Presente' : 'Assente',
+        riscaldamento: formState.dotazioni.riscaldamento ? 'Presente' : 'Assente',
+        terrazzo: formState.dotazioni.terrazzo ? 'Presente' : 'Assente',
+        portineria: formState.dotazioni.portineria ? 'Presente' : 'Assente',
+        box_posto_auto: formState.parcheggio,
+        coeff_dotazioni: val.coeff_dotazioni,
+        stima_min_eur: val.stima_min,
+        stima_media_eur: val.stima_media,
+        stima_max_eur: val.stima_max,
+        stima_euro_mq: val.euro_mq,
+        fonte_riferimento: val.fonte,
+        consenso_privacy: true
+      };
+      capturedLeads.push(payload);
+
+      let webhookMsg = 'Modalità locale';
+      let emailAlertMsg = '';
+      const isHttpOrigin = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+
+      if (CONFIG.NOTIFICATION_EMAIL || CONFIG.WEBHOOK_URL) {
+        $('btn-submit').disabled = true;
+        $('btn-submit').textContent = 'Calcolo in corso...';
+        try {
+          if (CONFIG.NOTIFICATION_EMAIL) {
+            if (!isHttpOrigin) {
+              emailAlertMsg = 'Nota tecnica: stai provando il file in anteprima locale (senza dominio https://). Il servizio gratuito FormSubmit invia le email solo quando la pagina è pubblicata online (es. su Netlify o sul tuo sito) e dopo aver cliccato "Activate Form" nella prima email di attivazione.';
+              webhookMsg = 'In attesa di pubblicazione su link https://';
+            } else {
+              const emailBody = {
+                _subject: `Nuova Valutazione — ${formState.nome_cognome} (${formState.comune} - ${formState.quartiere})`,
+                _template: 'table',
+                _captcha: 'false',
+                _replyto: formState.email,
+                'Nome e Cognome': formState.nome_cognome,
+                'Telefono': formState.telefono,
+                'Email': formState.email,
+                'Comune': formState.comune,
+                'Quartiere / Zona': formState.quartiere,
+                'Indirizzo': formState.indirizzo,
+                'CAP': formState.cap || '-',
+                'Contesto Via': formState.zona,
+                'Tipologia': formState.tipologia,
+                'Metratura': `${formState.metratura} mq`,
+                'Camere': formState.camere,
+                'Condizioni': formState.stato,
+                'Ascensore': payload.ascensore,
+                'Riscaldamento': payload.riscaldamento,
+                'Terrazzo': payload.terrazzo,
+                'Servizio Portineria': payload.portineria,
+                'Box / Posto Auto': formState.parcheggio,
+                'Fascia Valutazione Stimata': `${fmtEUR(val.stima_min)} - ${fmtEUR(val.stima_max)} (media ${fmtEUR(val.stima_media)} · € ${val.euro_mq}/mq)`,
+                'Fonte Parametrica': val.fonte,
+                'Consenso Privacy': 'Accettato'
+              };
+              const resp = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(CONFIG.NOTIFICATION_EMAIL)}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify(emailBody)
+              });
+              const data = await resp.json().catch(() => ({}));
+              if (data && String(data.message || '').toLowerCase().includes('activate')) {
+                emailAlertMsg = `Controlla la casella ${CONFIG.NOTIFICATION_EMAIL} (anche in Spam/Promozioni) e clicca "Activate Form" nell'email inviata da FormSubmit per attivare la ricezione su questo dominio.`;
+              }
+              webhookMsg = resp.ok ? 'Notifica email inviata' : 'Verifica attivazione FormSubmit';
+            }
+          }
+          if (CONFIG.WEBHOOK_URL) {
+            await fetch(CONFIG.WEBHOOK_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+          }
+        } catch {
+          webhookMsg = 'Errore invio notifica';
+        } finally {
+          $('btn-submit').disabled = false;
+          $('btn-submit').textContent = 'Mostra la valutazione →';
+        }
+      }
+
+      if (typeof window.fbq === 'function') {
+        window.fbq('track', 'Lead', {
+          content_name: 'Valutazione Immobiliare',
+          value: val.stima_media,
+          currency: 'EUR'
+        });
+      }
+
+      $('res-range').textContent = `${fmtEUR(val.stima_min)} — ${fmtEUR(val.stima_max)}`;
+      $('res-mid').innerHTML = `Stima media: <strong>${fmtEUR(val.stima_media)}</strong> (circa € ${val.euro_mq.toLocaleString('it-IT')}/mq)`;
+      $('res-fonte').textContent = val.fonte;
+      $('sum-loc').textContent = `${formState.comune} — ${formState.quartiere}`;
+      $('sum-ind').textContent = `${formState.indirizzo}${formState.cap ? ' (' + formState.cap + ')' : ''}`;
+      $('sum-tipo').textContent = `${formState.tipologia} · ${formState.metratura} mq · ${formState.camere === '1' ? '1 cam.' : formState.camere + ' cam.'}`;
+      $('sum-dotazioni').textContent = dotSummary.compactStr;
+      $('res-nome').textContent = formState.nome_cognome.split(' ')[0];
+
+      const alertEl = $('email-alert');
+      if (emailAlertMsg) {
+        alertEl.textContent = emailAlertMsg;
+        alertEl.classList.remove('hidden');
+      } else {
+        alertEl.classList.add('hidden');
+      }
+
+      const waMsg = encodeURIComponent(
+        `Ciao ${CONFIG.BRAND_NAME}, ho richiesto la valutazione per casa mia (${formState.tipologia}, ${formState.metratura} mq, ${formState.camere} camere in ${formState.localita} — ${dotSummary.compactStr}). Vorrei fissare una valutazione precisa.`
+      );
+      $('btn-wa-cta').href = CONFIG.WHATSAPP_NUMBER
+        ? `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${waMsg}`
+        : `https://wa.me/?text=${waMsg}`;
+
+      if (CONFIG.SHOW_TEST_PREVIEW) {
+        $('dev-panel').classList.remove('hidden');
+        $('webhook-status').textContent = webhookMsg;
+        $('dev-json').textContent = JSON.stringify(payload, null, 2);
+      }
+
+      goToStep(5);
+    });
+
+    $('btn-restart').addEventListener('click', () => goToStep(1));
+
+    $('btn-dl-leads').addEventListener('click', () => {
+      if (!capturedLeads.length) return;
+      const headers = ['Data/Ora', 'Nome e Cognome', 'Email', 'Telefono', 'Comune', 'Quartiere/Zona', 'Indirizzo', 'CAP', 'Contesto', 'Tipologia', 'Metratura (mq)', 'Camere', 'Stato', 'Ascensore', 'Riscaldamento', 'Terrazzo', 'Portineria', 'Box/Posto Auto', 'Stima Min', 'Stima Max', 'Euro/mq'];
+      const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const rows = [headers.join(';')];
+      capturedLeads.forEach(l => {
+        rows.push([
+          l.data_ora, l.nome_cognome, l.email, l.telefono, l.comune, l.quartiere_zona, l.indirizzo, l.cap,
+          l.contesto_via, l.tipologia, l.metratura_mq, l.numero_camere, l.stato_immobile,
+          l.ascensore, l.riscaldamento, l.terrazzo, l.portineria, l.box_posto_auto,
+          l.stima_min_eur, l.stima_max_eur, l.stima_euro_mq
+        ].map(esc).join(';'));
+      });
+      const blob = new Blob(['\uFEFF' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'RM_Real_Asset_lead_valutazione.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    $('btn-copy-json').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText($('dev-json').textContent);
+        $('btn-copy-json').textContent = 'Copiato!';
+        setTimeout(() => { $('btn-copy-json').textContent = 'Copia dati'; }, 1600);
+      } catch {
+        prompt('Copia i dati del lead:', $('dev-json').textContent);
+      }
+    });
+  </script>
+</body>
+</html>
