@@ -3,282 +3,347 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Valutazione immobiliare online indicativa e gratuita di R.M. Real Asset. Scopri in 4 semplici passi la fascia di valore del tuo immobile." />
+  <meta name="theme-color" content="#F6F2EA" />
   <title>R.M. Real Asset — Stima il valore di casa tua</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
   <style>
     *, *::before, *::after { box-sizing: border-box; }
 
-    body {
-      --rm-bg: #F3F5F8;
-      --rm-surface: #FFFFFF;
-      --rm-soft: #F8FAFC;
-      --rm-border: #DCE3EC;
-      --rm-border-strong: #B8C4D4;
-      --rm-ink: #0B1628;
-      --rm-muted: #475569;
-      --rm-navy: #0F2342;
-      --rm-navy-hover: #183460;
-      --rm-gold: #B08635;
-      --rm-gold-light: #ECD08E;
-      --rm-gold-bg: #FBF6EA;
-      --rm-success: #0C7A52;
-      --rm-success-bg: #ECFDF5;
-      --rm-error: #C0183A;
-      --rm-error-bg: #FFF1F2;
-      --rm-shadow: 0 14px 36px rgba(11, 22, 40, 0.08), 0 2px 6px rgba(11, 22, 40, 0.04);
+    :root {
+      --rm-bg: #F6F2EA;
+      --rm-bg-top: #FAF7F1;
+      --rm-surface: #FFFEFC;
+      --rm-soft: #F4EFE6;
+      --rm-border: #E3DBCC;
+      --rm-border-strong: #C7BBA5;
+      --rm-ink: #162233;
+      --rm-muted: #566070;
+      --rm-navy: #142640;
+      --rm-navy-hover: #1E3659;
+      --rm-navy-deep: #0F1E34;
+      --rm-gold: #C2A265;
+      --rm-gold-deep: #8B692D;
+      --rm-gold-deep-hover: #755723;
+      --rm-gold-light: #E8D5B0;
+      --rm-gold-bg: #FBF7EE;
+      --rm-success: #166B4E;
+      --rm-success-bg: #F1F8F5;
+      --rm-error: #A61F38;
+      --rm-error-bg: #FDF3F5;
+      --rm-shadow: 0 22px 54px rgba(20, 38, 64, 0.065), 0 2px 8px rgba(20, 38, 64, 0.035);
+      --rm-font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+      --rm-font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
 
+    html {
+      scroll-padding-top: 2rem;
+    }
+
+    body {
       margin: 0;
       padding: 0;
-      background: var(--rm-bg);
+      min-height: 100vh;
+      background-color: var(--rm-bg);
+      background-image:
+        radial-gradient(ellipse 90% 45% at 50% 0%, rgba(255, 254, 252, 0.85) 0%, rgba(246, 242, 234, 0) 70%),
+        linear-gradient(180deg, var(--rm-bg-top) 0%, var(--rm-bg) 100%);
       color: var(--rm-ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      font-size: 16px;
-      line-height: 1.55;
+      font-family: var(--rm-font-sans);
+      font-size: 1rem;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-    }
-
-
-    /* Sfondo con foto Raffaele sfocata */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/jpeg;base64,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");
-      background-size: min(520px, 92vw) auto;
-      background-repeat: no-repeat;
-      background-position: center 12%;
-      filter: none;
-      opacity: 0.9;
-      z-index: -2;
-    }
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(15,35,66,0.18), rgba(243,245,248,0.45));
-      z-index: -1;
+      text-rendering: optimizeLegibility;
     }
 
     .container {
-      max-width: 680px;
+      max-width: 700px;
       margin: 0 auto;
-      padding: 20px 14px 44px;
-    }
-    @media (min-width: 640px) {
-      .container { padding: 36px 20px 56px; }
+      padding: clamp(2rem, 5vw, 3.75rem) clamp(1rem, 3.5vw, 1.5rem) clamp(2.75rem, 6vw, 4.75rem);
     }
 
     .mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
     }
 
     /* Header */
     .hero {
       text-align: center;
-      margin-bottom: 24px;
+      margin-block-end: clamp(1.75rem, 4.5vw, 2.75rem);
+      padding-inline: 0.25rem;
     }
 
-    .brand-badge {
+    .brand-lockup {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 7px 16px 7px 8px;
-      background: var(--rm-surface);
-      border: 1px solid var(--rm-border);
-      border-radius: 999px;
-      margin-bottom: 14px;
+      gap: 0.75rem;
+      margin-block-end: 1.35rem;
     }
 
     .brand-mark {
-      width: 32px;
-      height: 32px;
+      width: 36px;
+      height: 36px;
       border-radius: 999px;
       background: var(--rm-navy);
-      border: 1.5px solid var(--rm-gold);
+      border: 1px solid var(--rm-gold);
+      box-shadow: inset 0 0 0 2px rgba(232, 213, 176, 0.14);
       color: var(--rm-gold-light);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-family: Georgia, "Times New Roman", serif;
-      font-weight: 700;
-      font-size: 13px;
+      font-family: var(--rm-font-serif);
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
     }
 
     .brand-text {
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.09em;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--rm-navy);
     }
 
+    .hero-rule {
+      width: 44px;
+      height: 1px;
+      margin: 0 auto 1.35rem;
+      background: linear-gradient(90deg, transparent, var(--rm-gold), transparent);
+      border: 0;
+    }
+
     .hero h1 {
       margin: 0;
-      font-size: 27px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-family: var(--rm-font-serif);
+      font-size: clamp(1.85rem, 1.35rem + 2.2vw, 2.6rem);
+      font-weight: 500;
+      letter-spacing: -0.015em;
       color: var(--rm-navy);
-      line-height: 1.2;
-    }
-    @media (min-width: 640px) {
-      .hero h1 { font-size: 34px; }
+      line-height: 1.18;
+      text-wrap: balance;
     }
 
     .hero p {
-      margin: 10px auto 0;
-      max-width: 500px;
-      font-size: 16px;
+      margin: 0.95rem auto 0;
+      max-width: 48ch;
+      font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.025rem);
       color: var(--rm-muted);
+      line-height: 1.65;
+      text-wrap: pretty;
     }
 
     .trust-strip {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 16px;
-      margin-top: 16px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--rm-ink);
+      gap: 0.65rem 1.5rem;
+      margin-block-start: 1.35rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--rm-navy);
     }
+
     .trust-strip span {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 0.45rem;
     }
+
     .check {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       border-radius: 999px;
-      background: var(--rm-success-bg);
-      color: var(--rm-success);
-      font-size: 12px;
-      font-weight: 800;
+      border: 1px solid rgba(194, 162, 101, 0.55);
+      background: var(--rm-surface);
+      color: var(--rm-gold-deep);
+      font-style: normal;
+      font-size: 0.7rem;
+      font-weight: 700;
+      flex-shrink: 0;
     }
 
     /* Main Card */
     .card {
       background: var(--rm-surface);
       border: 1px solid var(--rm-border);
-      border-radius: 18px;
+      border-radius: 20px;
       box-shadow: var(--rm-shadow);
       overflow: hidden;
     }
 
     /* Visual Stepper */
     .stepper {
-      padding: 18px 20px;
+      padding: 1.25rem clamp(1.25rem, 4vw, 2.5rem) 1.35rem;
       background: var(--rm-soft);
-      border-bottom: 1px solid var(--rm-border);
+      border-block-end: 1px solid var(--rm-border);
     }
 
     .stepper-row {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.4rem;
+      margin-block-end: 0.95rem;
     }
 
     .step-chip {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 600;
+      gap: 0.45rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
       color: var(--rm-muted);
-      padding: 4px 2px;
+      padding: 0.2rem 0.15rem;
+      transition: color 0.2s ease;
     }
-    .step-chip.active { color: var(--rm-navy); font-weight: 800; }
-    .step-chip.done { color: var(--rm-success); }
+
+    .step-chip.active {
+      color: var(--rm-navy);
+      font-weight: 700;
+    }
+
+    .step-chip.done {
+      color: var(--rm-navy);
+    }
 
     .step-num {
       width: 24px;
       height: 24px;
       border-radius: 999px;
-      border: 2px solid var(--rm-border-strong);
+      border: 1.5px solid var(--rm-border-strong);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
-      font-weight: 800;
+      font-size: 0.75rem;
+      font-weight: 700;
       flex-shrink: 0;
       background: var(--rm-surface);
+      color: var(--rm-muted);
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
+
     .step-chip.active .step-num {
       background: var(--rm-navy);
       border-color: var(--rm-navy);
-      color: #FFFFFF;
-    }
-    .step-chip.done .step-num {
-      background: var(--rm-success);
-      border-color: var(--rm-success);
-      color: #FFFFFF;
+      color: #FFFEFC;
     }
 
-    .step-label { display: inline; font-size: 12px; }
-    @media (min-width: 480px) {
-      .step-label { font-size: 13px; }
+    .step-chip.done .step-num {
+      background: var(--rm-gold-bg);
+      border-color: var(--rm-gold);
+      color: var(--rm-gold-deep);
     }
-    @media (max-width: 400px) {
-      .step-chip { flex-direction: column; gap: 3px; }
-      .step-label { font-size: 11px; }
+
+    .step-label {
+      display: inline;
+      font-size: 0.8125rem;
+      letter-spacing: 0.01em;
+    }
+
+    @media (max-width: 440px) {
+      .step-chip {
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+      .step-label {
+        font-size: 0.75rem;
+      }
     }
 
     .progress-bar {
       width: 100%;
-      height: 8px;
-      background: var(--rm-border);
+      height: 3px;
+      background: rgba(199, 187, 165, 0.45);
       border-radius: 999px;
       overflow: hidden;
     }
+
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--rm-navy), var(--rm-gold));
+      background: linear-gradient(90deg, var(--rm-navy) 0%, var(--rm-gold) 100%);
       border-radius: 999px;
-      transition: width 0.3s ease;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* Step Content */
     .step-panel {
-      padding: 24px 20px 26px;
+      padding: clamp(1.75rem, 4.5vw, 2.75rem) clamp(1.25rem, 4.5vw, 2.75rem) clamp(1.85rem, 4.5vw, 2.85rem);
+      animation: stepFade 0.24s ease-out;
     }
-    @media (min-width: 640px) {
-      .step-panel { padding: 32px 34px 34px; }
+
+    @keyframes stepFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .step-title {
-      margin: 0 0 8px;
-      font-size: 22px;
-      font-weight: 800;
+      margin: 0 0 0.5rem;
+      font-family: var(--rm-font-serif);
+      font-size: clamp(1.4rem, 1.15rem + 1vw, 1.75rem);
+      font-weight: 500;
+      letter-spacing: -0.01em;
       color: var(--rm-navy);
-      line-height: 1.25;
+      line-height: 1.24;
+      text-wrap: balance;
     }
+
     .step-help {
-      margin: 0 0 22px;
-      font-size: 15px;
+      margin: 0 0 1.75rem;
+      font-size: 0.95rem;
       color: var(--rm-muted);
+      line-height: 1.6;
+      text-wrap: pretty;
+    }
+
+    .preset-note {
+      margin: 0 0 1.65rem;
+      padding: 0.85rem 1.05rem;
+      border-radius: 0 10px 10px 0;
+      background: var(--rm-gold-bg);
+      border: 1px solid rgba(194, 162, 101, 0.3);
+      border-inline-start: 2.5px solid var(--rm-gold);
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: var(--rm-ink);
     }
 
     /* Form Fields */
-    .field { margin-bottom: 22px; }
-    .field:last-child { margin-bottom: 0; }
+    .field {
+      margin-block-end: 1.65rem;
+    }
+    .field:last-child {
+      margin-block-end: 0;
+    }
+
+    .field-row {
+      margin-block-end: 1.15rem;
+    }
+
+    .field-row-lg {
+      margin-block-end: 1.65rem;
+    }
 
     .field-label {
       display: block;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--rm-ink);
-      margin-bottom: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--rm-navy);
+      margin-block-end: 0.55rem;
+      letter-spacing: 0.005em;
     }
 
     .field-hint {
-      font-size: 13px;
+      font-size: 0.8125rem;
       color: var(--rm-muted);
-      margin-top: 6px;
+      margin-block-start: 0.4rem;
     }
 
     input[type="text"],
@@ -286,42 +351,62 @@
     input[type="tel"],
     input[type="number"] {
       width: 100%;
-      min-height: 52px;
-      padding: 12px 16px;
-      font-size: 16px;
+      min-block-size: 52px;
+      padding: 0.75rem 1rem;
+      font-family: inherit;
+      font-size: max(1rem, 1em);
       color: var(--rm-ink);
       background: var(--rm-surface);
-      border: 2px solid var(--rm-border);
-      border-radius: 12px;
-      outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
+      border: 1.5px solid var(--rm-border-strong);
+      border-radius: 10px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
     }
+
+    input::placeholder {
+      color: #88909D;
+    }
+
+    input:hover {
+      border-color: #A89A82;
+    }
+
     input:focus {
+      outline: none;
       border-color: var(--rm-navy);
-      box-shadow: 0 0 0 4px rgba(15, 35, 66, 0.10);
+      box-shadow: 0 0 0 3px rgba(20, 38, 64, 0.10);
     }
+
     input.invalid {
       border-color: var(--rm-error);
       background: var(--rm-error-bg);
     }
 
-    /* Selection Cards */
+    button:focus-visible,
+    a:focus-visible,
+    input[type="checkbox"]:focus-visible,
+    input[type="range"]:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--rm-navy);
+      outline-offset: 2px;
+    }
+
+    /* Selection Grids & Cards */
     .grid-2 {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.85rem;
     }
-    @media (min-width: 480px) {
-      .grid-2 { grid-template-columns: 1fr 1fr; }
+    @media (min-width: 500px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     .grid-types {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
     }
     @media (min-width: 540px) {
-      .grid-types { grid-template-columns: repeat(3, 1fr); }
+      .grid-types { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
     .option-card {
@@ -330,50 +415,62 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 8px;
-      min-height: 106px;
-      padding: 16px 12px;
-      border-radius: 14px;
-      border: 2px solid var(--rm-border);
+      gap: 0.65rem;
+      min-block-size: 112px;
+      padding: 1.15rem 0.85rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--rm-border);
       background: var(--rm-surface);
       color: var(--rm-ink);
-      font-size: 15px;
-      font-weight: 700;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.35;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease;
     }
+
     .option-card:hover {
       border-color: var(--rm-gold);
-      background: var(--rm-soft);
+      background: var(--rm-gold-bg);
+      transform: translateY(-1px);
     }
+
     .option-card.selected {
       border-color: var(--rm-navy);
       background: var(--rm-gold-bg);
       color: var(--rm-navy);
-      box-shadow: 0 0 0 1px var(--rm-navy);
+      box-shadow: 0 0 0 1px var(--rm-navy), 0 6px 18px rgba(20, 38, 64, 0.06);
     }
 
     .option-card-row {
       flex-direction: row;
       justify-content: flex-start;
       text-align: left;
-      min-height: 68px;
-      padding: 14px 16px;
-      gap: 12px;
+      min-block-size: 72px;
+      padding: 0.95rem 1.05rem;
+      gap: 0.8rem;
+    }
+
+    .option-card-row strong {
+      font-weight: 600;
+      color: var(--rm-navy);
+      display: block;
     }
 
     .option-sub {
       display: block;
-      font-size: 13px;
-      font-weight: 500;
+      font-size: 0.8125rem;
+      font-weight: 400;
       color: var(--rm-muted);
-      margin-top: 2px;
+      margin-block-start: 0.2rem;
+      line-height: 1.4;
     }
 
     .icon-box {
       width: 44px;
       height: 44px;
-      border-radius: 12px;
+      border-radius: 11px;
       background: var(--rm-soft);
       border: 1px solid var(--rm-border);
       color: var(--rm-navy);
@@ -381,7 +478,9 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
     }
+
     .option-card.selected .icon-box {
       background: var(--rm-navy);
       border-color: var(--rm-navy);
@@ -391,241 +490,315 @@
     /* Easy Size Stepper + Slider */
     .mq-panel {
       background: var(--rm-soft);
-      border: 1.5px solid var(--rm-border);
+      border: 1px solid var(--rm-border);
       border-radius: 14px;
-      padding: 16px;
+      padding: 1.2rem 1.2rem 1.1rem;
     }
+
     .mq-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 0.75rem;
+      margin-block-end: 1rem;
     }
+
+    .mq-caption {
+      font-size: 0.875rem;
+      color: var(--rm-muted);
+      font-weight: 500;
+    }
+
     .mq-stepper {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 0.5rem;
     }
+
     .step-circle {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      border: 2px solid var(--rm-border-strong);
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      border: 1.5px solid var(--rm-border-strong);
       background: var(--rm-surface);
       color: var(--rm-navy);
-      font-size: 22px;
-      font-weight: 700;
+      font-family: inherit;
+      font-size: 1.35rem;
+      font-weight: 500;
       line-height: 1;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
     }
-    .step-circle:hover { border-color: var(--rm-navy); background: var(--rm-gold-bg); }
+
+    .step-circle:hover {
+      border-color: var(--rm-navy);
+      background: var(--rm-gold-bg);
+    }
 
     .mq-input {
-      width: 82px !important;
-      min-height: 44px !important;
+      width: 84px !important;
+      min-block-size: 46px !important;
       text-align: center;
-      font-size: 20px !important;
-      font-weight: 800;
-      padding: 6px 8px !important;
+      font-size: 1.15rem !important;
+      font-weight: 700;
+      padding: 0.4rem 0.5rem !important;
+    }
+
+    .mq-unit {
+      font-weight: 600;
+      color: var(--rm-navy);
+      font-size: 0.9375rem;
+      flex-shrink: 0;
     }
 
     input[type="range"] {
       width: 100%;
-      height: 10px;
+      height: 6px;
       accent-color: var(--rm-navy);
       cursor: pointer;
     }
+
     .range-labels {
       display: flex;
       justify-content: space-between;
-      font-size: 13px;
+      font-size: 0.8125rem;
       color: var(--rm-muted);
-      margin-top: 6px;
+      margin-block-start: 0.45rem;
     }
 
-    /* Big Number Buttons (Camere) */
+    /* Big Number Buttons (Camere, Locali, Bagni) */
     .rooms-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.55rem;
     }
+
     .room-btn {
-      min-height: 54px;
-      border-radius: 12px;
-      border: 2px solid var(--rm-border);
+      min-block-size: 50px;
+      border-radius: 10px;
+      border: 1.5px solid var(--rm-border);
       background: var(--rm-surface);
       color: var(--rm-ink);
-      font-size: 18px;
-      font-weight: 800;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: all 0.16s ease;
     }
-    .room-btn:hover { border-color: var(--rm-gold); }
+
+    .room-btn:hover {
+      border-color: var(--rm-gold);
+      background: var(--rm-gold-bg);
+    }
+
     .room-btn.selected {
       background: var(--rm-navy);
       border-color: var(--rm-navy);
-      color: #FFFFFF;
+      color: #FFFEFC;
+      box-shadow: 0 4px 12px rgba(20, 38, 64, 0.14);
     }
 
-    /* Condition pills */
+    /* Condition / Piano / Parking pills */
     .cond-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.65rem;
     }
     @media (min-width: 520px) {
-      .cond-grid { grid-template-columns: repeat(3, 1fr); }
+      .cond-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
+
+    .piano-grid,
+    .parking-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+    @media (min-width: 560px) {
+      .piano-grid,
+      .parking-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
     .cond-btn {
-      min-height: 52px;
-      padding: 12px 10px;
-      border-radius: 12px;
-      border: 2px solid var(--rm-border);
+      min-block-size: 50px;
+      padding: 0.7rem 0.75rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--rm-border);
       background: var(--rm-surface);
       color: var(--rm-ink);
-      font-size: 14px;
-      font-weight: 700;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.3;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: all 0.16s ease;
     }
-    .cond-btn:hover { border-color: var(--rm-gold); }
+
+    .cond-btn:hover {
+      border-color: var(--rm-gold);
+      background: var(--rm-gold-bg);
+    }
+
     .cond-btn.selected {
       background: var(--rm-navy);
       border-color: var(--rm-navy);
-      color: #FFFFFF;
+      color: #FFFEFC;
+      box-shadow: 0 4px 12px rgba(20, 38, 64, 0.14);
     }
 
-    /* Multi-select amenities & parking */
+    /* Multi-select amenities */
     .amenities-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
     }
+    @media (max-width: 360px) {
+      .amenities-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
     .amenity-btn {
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-height: 52px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 2px solid var(--rm-border);
+      gap: 0.65rem;
+      min-block-size: 50px;
+      padding: 0.7rem 0.85rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--rm-border);
       background: var(--rm-surface);
       color: var(--rm-ink);
-      font-size: 14px;
-      font-weight: 700;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
       text-align: left;
+      line-height: 1.3;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: all 0.16s ease;
     }
+
     .amenity-btn:hover {
       border-color: var(--rm-gold);
-      background: var(--rm-soft);
+      background: var(--rm-gold-bg);
     }
+
     .amenity-btn.selected {
       border-color: var(--rm-navy);
       background: var(--rm-gold-bg);
       color: var(--rm-navy);
     }
+
     .amenity-check {
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       border-radius: 6px;
-      border: 2px solid var(--rm-border-strong);
+      border: 1.5px solid var(--rm-border-strong);
       background: var(--rm-surface);
       color: transparent;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
-      font-weight: 800;
+      font-size: 0.75rem;
+      font-weight: 700;
       flex-shrink: 0;
-      transition: all 0.15s;
+      transition: all 0.16s ease;
     }
+
     .amenity-btn.selected .amenity-check {
       background: var(--rm-navy);
       border-color: var(--rm-navy);
-      color: #FFFFFF;
-    }
-
-    .parking-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-    @media (min-width: 560px) {
-      .parking-grid { grid-template-columns: repeat(4, 1fr); }
+      color: var(--rm-gold-light);
     }
 
     /* Recap Banner on Step 4 */
     .ready-banner {
-      background: linear-gradient(135deg, #0F2342 0%, #1C3A66 100%);
-      color: #FFFFFF;
-      border-radius: 14px;
-      padding: 18px 20px;
+      background: linear-gradient(155deg, var(--rm-navy-deep) 0%, var(--rm-navy) 55%, var(--rm-navy-hover) 100%);
+      border: 1px solid rgba(194, 162, 101, 0.35);
+      color: #FFFEFC;
+      border-radius: 16px;
+      padding: 1.6rem 1.35rem;
       text-align: center;
-      margin-bottom: 22px;
+      margin-block-end: 1.85rem;
     }
+
     .ready-kicker {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.09em;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--rm-gold-light);
     }
+
     .ready-blur {
-      font-size: 26px;
-      font-weight: 800;
-      margin: 6px 0;
+      font-family: var(--rm-font-serif);
+      font-size: clamp(1.55rem, 1.2rem + 1.5vw, 2rem);
+      font-weight: 500;
+      margin: 0.55rem 0 0.65rem;
       filter: blur(7px);
       user-select: none;
     }
+
     .ready-recap {
       display: inline-block;
-      margin-top: 4px;
-      padding: 5px 12px;
+      padding: 0.4rem 0.95rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      font-size: 13px;
-      color: #F1F5F9;
+      background: rgba(255, 254, 252, 0.09);
+      border: 1px solid rgba(232, 213, 176, 0.22);
+      font-size: 0.8125rem;
+      line-height: 1.45;
+      color: #ECE7DC;
     }
 
     /* GDPR */
     .gdpr-box {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
-      padding: 14px;
+      gap: 0.8rem;
+      padding: 1rem 1.1rem;
       border-radius: 12px;
       background: var(--rm-soft);
-      border: 1.5px solid var(--rm-border);
-      font-size: 14px;
+      border: 1px solid var(--rm-border);
+      font-size: 0.875rem;
+      line-height: 1.55;
       color: var(--rm-muted);
       cursor: pointer;
-      margin-top: 16px;
+      margin-block-start: 1.2rem;
     }
+
     .gdpr-box input {
       width: 20px;
       height: 20px;
-      margin-top: 2px;
+      margin-block-start: 2px;
       accent-color: var(--rm-navy);
       flex-shrink: 0;
       cursor: pointer;
     }
 
+    .inline-link {
+      color: var(--rm-navy);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: var(--rm-gold);
+      text-underline-offset: 3px;
+    }
+
+    .inline-link:hover {
+      color: var(--rm-gold-deep);
+    }
+
     .error-banner {
-      margin-top: 14px;
-      padding: 12px 14px;
+      margin-block-start: 1rem;
+      padding: 0.85rem 1rem;
       border-radius: 10px;
       background: var(--rm-error-bg);
-      border: 1px solid rgba(192, 24, 58, 0.25);
+      border: 1px solid rgba(166, 31, 56, 0.22);
       color: var(--rm-error);
-      font-size: 14px;
+      font-size: 0.875rem;
       font-weight: 600;
+      line-height: 1.45;
     }
 
     /* Navigation Buttons */
@@ -633,108 +806,178 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-top: 26px;
-      padding-top: 18px;
-      border-top: 1px solid var(--rm-border);
+      gap: 0.85rem;
+      margin-block-start: 2rem;
+      padding-block-start: 1.35rem;
+      border-block-start: 1px solid var(--rm-border);
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      min-height: 52px;
-      padding: 12px 22px;
-      border-radius: 12px;
-      font-size: 16px;
-      font-weight: 700;
+      gap: 0.5rem;
+      min-block-size: 52px;
+      padding: 0.8rem 1.45rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.96875rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
       cursor: pointer;
-      border: 2px solid transparent;
+      border: 1.5px solid transparent;
       text-decoration: none;
-      transition: all 0.15s;
+      text-align: center;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
     }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
     .btn-back {
       background: var(--rm-surface);
       color: var(--rm-muted);
-      border-color: var(--rm-border);
-      padding: 12px 18px;
+      border-color: var(--rm-border-strong);
+      padding-inline: 1.15rem;
     }
-    .btn-back:hover { color: var(--rm-ink); border-color: var(--rm-border-strong); }
+
+    .btn-back:hover {
+      color: var(--rm-navy);
+      border-color: var(--rm-navy);
+      background: var(--rm-soft);
+    }
 
     .btn-next {
       flex: 1;
       background: var(--rm-navy);
-      color: #FFFFFF;
+      color: #FFFEFC;
+      box-shadow: 0 6px 18px rgba(20, 38, 64, 0.14);
     }
-    .btn-next:hover { background: var(--rm-navy-hover); }
+
+    .btn-next:hover {
+      background: var(--rm-navy-hover);
+      box-shadow: 0 8px 22px rgba(20, 38, 64, 0.2);
+    }
 
     .btn-cta {
       flex: 1;
-      background: var(--rm-gold);
-      color: #FFFFFF;
+      background: var(--rm-gold-deep);
+      color: #FFFEFC;
+      box-shadow: 0 6px 18px rgba(139, 105, 45, 0.22);
     }
-    .btn-cta:hover { opacity: 0.92; }
+
+    .btn-cta:hover {
+      background: var(--rm-gold-deep-hover);
+      box-shadow: 0 8px 22px rgba(139, 105, 45, 0.28);
+    }
+
+    .btn-cta:disabled {
+      opacity: 0.72;
+      cursor: wait;
+    }
 
     /* Result Step */
     .result-box {
-      background: linear-gradient(135deg, #0F2342 0%, #1B3864 100%);
-      color: #FFFFFF;
+      background: linear-gradient(155deg, var(--rm-navy-deep) 0%, var(--rm-navy) 55%, var(--rm-navy-hover) 100%);
+      border: 1px solid rgba(194, 162, 101, 0.38);
+      color: #FFFEFC;
       border-radius: 16px;
-      padding: 26px 20px;
+      padding: clamp(1.75rem, 4.5vw, 2.35rem) clamp(1.25rem, 4vw, 2rem);
       text-align: center;
-      margin-bottom: 20px;
+      margin-block-end: 1.5rem;
     }
+
     .result-eyebrow {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--rm-gold-light);
     }
+
     .result-price {
-      font-size: 30px;
-      font-weight: 800;
-      margin: 10px 0 6px;
+      font-family: var(--rm-font-serif);
+      font-size: clamp(1.85rem, 1.35rem + 2.2vw, 2.55rem);
+      font-weight: 500;
+      margin: 0.75rem 0 0.55rem;
       line-height: 1.15;
+      color: #FFFEFC;
     }
-    @media (min-width: 520px) {
-      .result-price { font-size: 38px; }
-    }
+
     .result-sub {
-      font-size: 15px;
-      color: #E2E8F0;
+      font-size: 0.96875rem;
+      color: #E7E1D5;
+    }
+
+    .result-sub strong {
+      color: var(--rm-gold-light);
+      font-weight: 600;
+    }
+
+    .result-fonte {
+      margin-block-start: 0.85rem;
+      padding-block-start: 0.75rem;
+      border-block-start: 1px solid rgba(232, 213, 176, 0.18);
+      font-size: 0.8125rem;
+      color: #C9D2DF;
     }
 
     .recap-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+      margin-block-end: 1.4rem;
     }
+    @media (min-width: 480px) {
+      .recap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
     .recap-item {
       background: var(--rm-soft);
       border: 1px solid var(--rm-border);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 0.9rem 1.05rem;
+      overflow-wrap: break-word;
     }
-    .recap-k { font-size: 13px; color: var(--rm-muted); }
-    .recap-v { font-size: 15px; font-weight: 700; color: var(--rm-ink); margin-top: 2px; }
+
+    .recap-k {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--rm-muted);
+    }
+
+    .recap-v {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--rm-navy);
+      margin-block-start: 0.25rem;
+      line-height: 1.4;
+    }
+
+    .recap-v-compact {
+      font-size: 0.875rem;
+    }
 
     .confirm-note {
       background: var(--rm-success-bg);
-      border: 1.5px solid rgba(12, 122, 82, 0.25);
-      border-radius: 12px;
-      padding: 16px;
-      font-size: 15px;
+      border: 1px solid rgba(22, 107, 78, 0.2);
+      border-inline-start: 2.5px solid var(--rm-success);
+      border-radius: 0 12px 12px 0;
+      padding: 1.05rem 1.15rem;
+      font-size: 0.9375rem;
+      line-height: 1.6;
       color: var(--rm-ink);
-      margin-bottom: 18px;
+      margin-block-end: 1.5rem;
+      text-wrap: pretty;
     }
 
     .result-actions {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 0.75rem;
     }
     @media (min-width: 520px) {
       .result-actions { flex-direction: row; }
@@ -742,53 +985,53 @@
 
     /* Collapsible Admin Preview */
     details.dev-details {
-      margin-top: 22px;
-      border: 1.5px dashed var(--rm-border-strong);
+      margin-block-start: 1.5rem;
+      border: 1px dashed var(--rm-border-strong);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 0.85rem 1rem;
       background: var(--rm-soft);
-      font-size: 13px;
+      font-size: 0.8125rem;
     }
+
     details.dev-details summary {
       cursor: pointer;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--rm-navy);
       list-style: none;
     }
+
     details.dev-details pre {
       background: var(--rm-surface);
       border: 1px solid var(--rm-border);
       border-radius: 8px;
-      padding: 10px;
+      padding: 0.75rem;
       overflow-x: auto;
-      font-size: 12px;
-      margin: 10px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      margin: 0.7rem 0;
+    }
+
+    .dev-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .btn-dev {
+      min-block-size: 40px;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.8125rem;
     }
 
     .footer {
       text-align: center;
-      margin-top: 20px;
-      font-size: 13px;
+      margin-block-start: 1.85rem;
+      font-size: 0.8125rem;
       color: var(--rm-muted);
+      line-height: 1.6;
     }
 
-    .preset-note {
-      margin: 0 0 18px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: var(--rm-gold-bg);
-      border: 1px solid rgba(176, 134, 53, 0.35);
-      font-size: 14px;
-      color: var(--rm-ink);
-    }
-    .piano-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-    @media (min-width: 560px) {
-      .piano-grid { grid-template-columns: repeat(4, 1fr); }
-    }
+    /* Privacy Modal */
     .privacy-modal {
       position: fixed;
       inset: 0;
@@ -796,24 +1039,54 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      background: rgba(11, 22, 40, 0.55);
+      padding: 1rem;
+      background: rgba(15, 30, 52, 0.56);
+      backdrop-filter: blur(4px);
     }
+
     .privacy-box {
       background: var(--rm-surface);
-      border-radius: 16px;
+      border: 1px solid var(--rm-border);
+      border-radius: 18px;
+      box-shadow: 0 28px 64px rgba(15, 30, 52, 0.25);
       max-width: 560px;
+      width: 100%;
       max-height: 85vh;
       overflow-y: auto;
-      padding: 24px 22px;
-      font-size: 14.5px;
+      padding: clamp(1.5rem, 4vw, 2.25rem);
+      font-size: 0.9375rem;
+      line-height: 1.65;
       color: var(--rm-muted);
     }
-    .privacy-box h2 { margin: 0 0 12px; font-size: 20px; color: var(--rm-navy); }
-    .privacy-box h3 { margin: 16px 0 6px; font-size: 15px; color: var(--rm-navy); }
-    .privacy-box p { margin: 0 0 8px; }
+
+    .privacy-box h2 {
+      margin: 0 0 0.75rem;
+      font-family: var(--rm-font-serif);
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--rm-navy);
+    }
+
+    .privacy-box h3 {
+      margin: 1.15rem 0 0.35rem;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--rm-navy);
+    }
+
+    .privacy-box p {
+      margin: 0 0 0.55rem;
+    }
 
     .hidden { display: none !important; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -821,16 +1094,17 @@
 
     <!-- Header -->
     <header class="hero">
-      <div class="brand-badge">
-        <span class="brand-mark">RM</span>
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">RM</span>
         <span class="brand-text">R.M. Real Asset</span>
       </div>
+      <hr class="hero-rule" aria-hidden="true" />
       <h1>Scopri quanto vale casa tua</h1>
       <p>Rispondi a 4 semplici domande: al termine, lasciando nome, email e telefono, sblocchi subito la stima indicativa gratuita del tuo immobile.</p>
       <div class="trust-strip">
-        <span><i class="check">✓</i> Gratuito</span>
-        <span><i class="check">✓</i> 1 minuto</span>
-        <span><i class="check">✓</i> Senza impegno</span>
+        <span><i class="check" aria-hidden="true">✓</i> Gratuito</span>
+        <span><i class="check" aria-hidden="true">✓</i> 1 minuto</span>
+        <span><i class="check" aria-hidden="true">✓</i> Senza impegno</span>
       </div>
     </header>
 
@@ -838,31 +1112,31 @@
     <main class="card">
 
       <!-- Stepper -->
-      <div class="stepper" id="stepper">
+      <nav class="stepper" id="stepper" aria-label="Avanzamento valutazione">
         <div class="stepper-row">
-          <div class="step-chip active" id="chip-1"><span class="step-num">1</span><span class="step-label">Dove</span></div>
+          <div class="step-chip active" id="chip-1" aria-current="step"><span class="step-num">1</span><span class="step-label">Dove</span></div>
           <div class="step-chip" id="chip-2"><span class="step-num">2</span><span class="step-label">Tipologia</span></div>
           <div class="step-chip" id="chip-3"><span class="step-num">3</span><span class="step-label">Spazi</span></div>
           <div class="step-chip" id="chip-4"><span class="step-num">4</span><span class="step-label">Stima</span></div>
         </div>
-        <div class="progress-bar">
+        <div class="progress-bar" aria-hidden="true">
           <div class="progress-fill" id="progress-fill" style="width: 25%;"></div>
         </div>
-      </div>
+      </nav>
 
       <!-- STEP 1: DOVE VENDE CASA -->
       <section class="step-panel" id="step-1">
         <h2 class="step-title">1. Dove si trova casa tua?</h2>
         <p class="step-help">Specifica comune, quartiere/zona e indirizzo esatto (es. utile quando la stessa via esiste in più quartieri).</p>
 
-        <div class="grid-2" style="margin-bottom: 14px;">
-          <div class="field" style="margin-bottom: 0;">
+        <div class="grid-2 field-row">
+          <div class="field" style="margin-block-end: 0;">
             <label class="field-label" for="f-comune">Comune / Città *</label>
-            <input id="f-comune" type="text" placeholder="Es. Napoli, Caserta, Pozzuoli..." autocomplete="address-level2" />
+            <input id="f-comune" name="comune" type="text" placeholder="Es. Napoli, Caserta, Pozzuoli..." autocomplete="address-level2" enterkeyhint="next" />
           </div>
-          <div class="field" style="margin-bottom: 0;">
+          <div class="field" style="margin-block-end: 0;">
             <label class="field-label" for="f-quartiere">Quartiere / Zona *</label>
-            <input id="f-quartiere" type="text" list="quartieri-suggeriti" placeholder="Es. Fuorigrotta, Vomero, Secondigliano..." />
+            <input id="f-quartiere" name="quartiere" type="text" list="quartieri-suggeriti" placeholder="Es. Fuorigrotta, Vomero, Secondigliano..." enterkeyhint="next" />
             <datalist id="quartieri-suggeriti">
               <option value="Posillipo / Marechiaro"></option>
               <option value="Chiaia / Mergellina / San Ferdinando"></option>
@@ -886,14 +1160,14 @@
           </div>
         </div>
 
-        <div class="grid-2" style="margin-bottom: 20px;">
-          <div class="field" style="margin-bottom: 0;">
+        <div class="grid-2 field-row-lg">
+          <div class="field" style="margin-block-end: 0;">
             <label class="field-label" for="f-indirizzo">Indirizzo (via e civico) *</label>
-            <input id="f-indirizzo" type="text" placeholder="Es. Via Abate Desiderio 14" autocomplete="street-address" />
+            <input id="f-indirizzo" name="indirizzo" type="text" placeholder="Es. Via Abate Desiderio 14" autocomplete="street-address" enterkeyhint="next" />
           </div>
-          <div class="field" style="margin-bottom: 0;">
+          <div class="field" style="margin-block-end: 0;">
             <label class="field-label" for="f-cap">CAP (consigliato)</label>
-            <input id="f-cap" type="text" inputmode="numeric" maxlength="5" placeholder="Es. 80125 o 80144" autocomplete="postal-code" />
+            <input id="f-cap" name="cap" type="text" inputmode="numeric" maxlength="5" placeholder="Es. 80125 o 80144" autocomplete="postal-code" enterkeyhint="next" />
           </div>
         </div>
 
@@ -915,7 +1189,7 @@
           </div>
         </div>
 
-        <div class="error-banner hidden" id="err-1"></div>
+        <div class="error-banner hidden" id="err-1" role="alert" aria-live="polite"></div>
 
         <div class="nav-bar">
           <button type="button" class="btn btn-next" id="next-1">Continua →</button>
@@ -930,43 +1204,43 @@
 
         <div class="grid-types" id="tipo-group">
           <button type="button" class="option-card selected" data-tipo="Appartamento">
-            <span class="icon-box">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><path d="M9 22v-4h6v4"></path><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"></path></svg>
+            <span class="icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><path d="M9 22v-4h6v4"></path><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"></path></svg>
             </span>
             <span>Appartamento</span>
           </button>
 
           <button type="button" class="option-card" data-tipo="Villa / Villetta">
-            <span class="icon-box">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path><path d="M9 21v-6h6v6"></path></svg>
+            <span class="icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path><path d="M9 21v-6h6v6"></path></svg>
             </span>
             <span>Villa / Villetta</span>
           </button>
 
           <button type="button" class="option-card" data-tipo="Attico / Mansarda">
-            <span class="icon-box">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 9 22 9 12 2"></polygon><rect x="4" y="9" width="16" height="12"></rect></svg>
+            <span class="icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 9 22 9 12 2"></polygon><rect x="4" y="9" width="16" height="12"></rect></svg>
             </span>
             <span>Attico</span>
           </button>
 
           <button type="button" class="option-card" data-tipo="Casa Indipendente">
-            <span class="icon-box">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12 12 4l10 8"></path><path d="M4 10v10h16V10"></path><rect x="10" y="14" width="4" height="6"></rect></svg>
+            <span class="icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12 12 4l10 8"></path><path d="M4 10v10h16V10"></path><rect x="10" y="14" width="4" height="6"></rect></svg>
             </span>
             <span>Casa indipendente</span>
           </button>
 
           <button type="button" class="option-card" data-tipo="Loft / Rustico">
-            <span class="icon-box">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 10h18M9 4v16"></path></svg>
+            <span class="icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 10h18M9 4v16"></path></svg>
             </span>
             <span>Loft / Rustico</span>
           </button>
 
           <button type="button" class="option-card" data-tipo="Locale Commerciale">
-            <span class="icon-box">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"></path><path d="M5 21V7l8-4v18"></path><path d="M19 21V11l-6-4"></path></svg>
+            <span class="icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"></path><path d="M5 21V7l8-4v18"></path><path d="M19 21V11l-6-4"></path></svg>
             </span>
             <span>Commerciale</span>
           </button>
@@ -988,15 +1262,15 @@
           <label class="field-label" for="f-mq-num">Metratura (metri quadrati) *</label>
           <div class="mq-panel">
             <div class="mq-top">
-              <span style="font-size:14px; color:var(--rm-muted); font-weight:600;">Superficie stimata</span>
+              <span class="mq-caption">Superficie stimata</span>
               <div class="mq-stepper">
                 <button type="button" class="step-circle" id="mq-minus" aria-label="Diminuisci di 5 mq">−</button>
-                <input id="f-mq-num" type="number" min="15" max="1000" step="5" value="95" class="mq-input mono" />
+                <input id="f-mq-num" name="metratura" type="number" min="15" max="1000" step="5" value="95" class="mq-input mono" />
                 <button type="button" class="step-circle" id="mq-plus" aria-label="Aumenta di 5 mq">+</button>
-                <span style="font-weight:800; color:var(--rm-navy); flex-shrink:0;">mq</span>
+                <span class="mq-unit">mq</span>
               </div>
             </div>
-            <input id="f-mq-range" type="range" min="25" max="350" step="5" value="95" />
+            <input id="f-mq-range" type="range" min="25" max="350" step="5" value="95" aria-label="Cursore metratura in metri quadrati" />
             <div class="range-labels">
               <span>25 mq</span>
               <span>150 mq</span>
@@ -1061,19 +1335,19 @@
           <span class="field-label">Dotazioni presenti (tocca quelle presenti, lascia spente le assenti)</span>
           <div class="amenities-grid" id="dotazioni-group">
             <button type="button" class="amenity-btn selected" data-amenity="ascensore" aria-pressed="true">
-              <span class="amenity-check">✓</span>
+              <span class="amenity-check" aria-hidden="true">✓</span>
               <span>Ascensore</span>
             </button>
             <button type="button" class="amenity-btn selected" data-amenity="riscaldamento" aria-pressed="true">
-              <span class="amenity-check">✓</span>
+              <span class="amenity-check" aria-hidden="true">✓</span>
               <span>Riscaldamento</span>
             </button>
             <button type="button" class="amenity-btn" data-amenity="terrazzo" aria-pressed="false">
-              <span class="amenity-check">✓</span>
+              <span class="amenity-check" aria-hidden="true">✓</span>
               <span>Terrazzo</span>
             </button>
             <button type="button" class="amenity-btn" data-amenity="portineria" aria-pressed="false">
-              <span class="amenity-check">✓</span>
+              <span class="amenity-check" aria-hidden="true">✓</span>
               <span>Servizio portineria</span>
             </button>
           </div>
@@ -1089,7 +1363,7 @@
           </div>
         </div>
 
-        <div class="error-banner hidden" id="err-3"></div>
+        <div class="error-banner hidden" id="err-3" role="alert" aria-live="polite"></div>
 
         <div class="nav-bar">
           <button type="button" class="btn btn-back" id="back-3">← Indietro</button>
@@ -1111,28 +1385,28 @@
         <form id="lead-form" novalidate>
           <div class="field">
             <label class="field-label" for="f-nome">Nome e Cognome *</label>
-            <input id="f-nome" type="text" placeholder="Es. Marco Bianchi" autocomplete="name" required />
+            <input id="f-nome" name="nome_cognome" type="text" placeholder="Es. Marco Bianchi" autocomplete="name" enterkeyhint="next" required />
           </div>
 
           <div class="grid-2">
             <div class="field">
               <label class="field-label" for="f-email">La tua Email *</label>
-              <input id="f-email" type="email" placeholder="esempio@email.it" autocomplete="email" required />
+              <input id="f-email" name="email" type="email" placeholder="esempio@email.it" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" required />
             </div>
             <div class="field">
               <label class="field-label" for="f-tel">Numero di telefono *</label>
-              <input id="f-tel" type="tel" placeholder="333 123 4567" autocomplete="tel" required />
+              <input id="f-tel" name="telefono" type="tel" placeholder="333 123 4567" autocomplete="tel" enterkeyhint="done" required />
             </div>
           </div>
 
           <label class="gdpr-box">
-            <input id="f-gdpr" type="checkbox" required />
+            <input id="f-gdpr" name="consenso_privacy" type="checkbox" required />
             <span>
-              Acconsento al trattamento dei dati da parte di <strong>R.M. Real Asset</strong> per ricevere la valutazione richiesta secondo la <a id="privacy-link" href="#" style="color:var(--rm-navy); font-weight:700;">Privacy Policy</a>. *
+              Acconsento al trattamento dei dati da parte di <strong>R.M. Real Asset</strong> per ricevere la valutazione richiesta secondo la <a id="privacy-link" href="#" class="inline-link">Privacy Policy</a>. *
             </span>
           </label>
 
-          <div class="error-banner hidden" id="err-4"></div>
+          <div class="error-banner hidden" id="err-4" role="alert" aria-live="polite"></div>
 
           <div class="nav-bar">
             <button type="button" class="btn btn-back" id="back-4">← Indietro</button>
@@ -1142,12 +1416,12 @@
       </section>
 
       <!-- STEP 5: RISULTATO -->
-      <section class="step-panel hidden" id="step-5">
+      <section class="step-panel hidden" id="step-5" aria-live="polite">
         <div class="result-box">
           <div class="result-eyebrow">Valore stimato del tuo immobile</div>
           <div class="result-price mono" id="res-range">€ 190.000 — € 220.000</div>
           <div class="result-sub" id="res-mid">Stima media: <strong>€ 205.000</strong> (€ 2.158/mq)</div>
-          <div id="res-fonte" style="margin-top:10px; font-size:12.5px; color:#CBD5E1;"></div>
+          <div class="result-fonte" id="res-fonte"></div>
         </div>
 
         <div class="recap-grid">
@@ -1165,7 +1439,7 @@
           </div>
           <div class="recap-item">
             <div class="recap-k">Dotazioni e Parcheggio</div>
-            <div class="recap-v" id="sum-dotazioni" style="font-size:13.5px;">-</div>
+            <div class="recap-v recap-v-compact" id="sum-dotazioni">-</div>
           </div>
         </div>
 
@@ -1173,7 +1447,7 @@
           Grazie <strong id="res-nome"></strong>! Questa è una stima indicativa parametrica basata sulle fasce OMI — Agenzia delle Entrate e sui valori medi di mercato del quartiere indicato. Per una <strong>valutazione commerciale puntuale</strong> (piano, esposizione, stato del fabbricato e comparabili venduti nella tua via), un consulente <strong>R.M. Real Asset</strong> ti ricontatterà senza impegno.
         </div>
 
-        <div class="error-banner hidden" id="email-alert" style="margin-bottom: 16px;"></div>
+        <div class="error-banner hidden" id="email-alert" role="status" aria-live="polite" style="margin-block-end: 1rem;"></div>
 
         <div class="result-actions">
           <a id="btn-wa-cta" href="#" target="_blank" rel="noopener" class="btn btn-next">
@@ -1186,19 +1460,18 @@
         <details class="dev-details hidden" id="dev-panel">
           <summary>Area tecnica: verifica dati lead raccolti (<span id="webhook-status">Modalità test</span>)</summary>
           <pre class="mono" id="dev-json"></pre>
-          <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <button type="button" class="btn btn-back" id="btn-dl-leads" style="min-height:38px; padding:6px 12px; font-size:13px;">Scarica lead (.csv)</button>
-            <button type="button" class="btn btn-back" id="btn-copy-json" style="min-height:38px; padding:6px 12px; font-size:13px;">Copia dati</button>
+          <div class="dev-actions">
+            <button type="button" class="btn btn-back btn-dev" id="btn-dl-leads">Scarica lead (.csv)</button>
+            <button type="button" class="btn btn-back btn-dev" id="btn-copy-json">Copia dati</button>
           </div>
         </details>
       </section>
 
     </main>
 
-    <p class="footer">
-      © R.M. Real Asset · Valutazione online indicativa gratuita.
-      · <a href="#" id="privacy-link-footer" style="color:var(--rm-navy); font-weight:700;">Privacy Policy</a>
-    </p>
+    <footer class="footer">
+      © R.M. Real Asset · Valutazione online indicativa gratuita · <a href="#" id="privacy-link-footer" class="inline-link">Privacy Policy</a>
+    </footer>
   </div>
 
   <!-- Privacy Policy -->
@@ -1383,6 +1656,7 @@
     function openPrivacy(e) {
       if (e) e.preventDefault();
       $('privacy-modal').classList.remove('hidden');
+      $('privacy-close').focus();
     }
     function closePrivacy() { $('privacy-modal').classList.add('hidden'); }
     $('privacy-link').addEventListener('click', openPrivacy);
@@ -1406,6 +1680,16 @@
       }
     }
 
+    function setInvalid(fieldId, isInvalid) {
+      const el = $(fieldId);
+      el.classList.toggle('invalid', isInvalid);
+      if (isInvalid) {
+        el.setAttribute('aria-invalid', 'true');
+      } else {
+        el.removeAttribute('aria-invalid');
+      }
+    }
+
     function goToStep(stepNum) {
       formState.step = stepNum;
       [1, 2, 3, 4, 5].forEach(n => $(`step-${n}`).classList.toggle('hidden', n !== stepNum));
@@ -1418,12 +1702,14 @@
         [1, 2, 3, 4].forEach(n => {
           const chip = $(`chip-${n}`);
           chip.classList.remove('active', 'done');
+          chip.removeAttribute('aria-current');
           const numEl = chip.querySelector('.step-num');
           if (n < stepNum) {
             chip.classList.add('done');
             numEl.textContent = '✓';
           } else if (n === stepNum) {
             chip.classList.add('active');
+            chip.setAttribute('aria-current', 'step');
             numEl.textContent = String(n);
           } else {
             numEl.textContent = String(n);
@@ -1558,7 +1844,7 @@
      ['f-mq-num','err-3'],
      ['f-nome','err-4'],['f-email','err-4'],['f-tel','err-4']].forEach(([fid, eid]) => {
       $(fid).addEventListener('input', () => {
-        $(fid).classList.remove('invalid');
+        setInvalid(fid, false);
         showError(eid, '');
       });
     });
@@ -1571,23 +1857,23 @@
       const indirizzo = $('f-indirizzo').value.trim();
       const cap = $('f-cap').value.trim();
 
-      ['f-comune', 'f-quartiere', 'f-indirizzo'].forEach(id => $(id).classList.remove('invalid'));
+      ['f-comune', 'f-quartiere', 'f-indirizzo'].forEach(id => setInvalid(id, false));
 
       if (comune.length < 2) {
         showError('err-1', 'Inserisci il comune o la città in cui si trova casa tua.');
-        $('f-comune').classList.add('invalid');
+        setInvalid('f-comune', true);
         $('f-comune').focus();
         return;
       }
       if (quartiere.length < 2) {
         showError('err-1', 'Specifica il quartiere o la zona (es. Fuorigrotta, Secondigliano, Vomero, Centro...).');
-        $('f-quartiere').classList.add('invalid');
+        setInvalid('f-quartiere', true);
         $('f-quartiere').focus();
         return;
       }
       if (indirizzo.length < 3) {
         showError('err-1', 'Inserisci anche l\'indirizzo (via e numero civico).');
-        $('f-indirizzo').classList.add('invalid');
+        setInvalid('f-indirizzo', true);
         $('f-indirizzo').focus();
         return;
       }
@@ -1603,7 +1889,7 @@
 
     ['f-comune', 'f-quartiere', 'f-indirizzo', 'f-cap'].forEach(id => {
       $(id).addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') { e.preventDefault(); $('next-1').click(); }
+        if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('next-1').click(); }
       });
     });
 
@@ -1613,8 +1899,10 @@
 
     $('next-3').addEventListener('click', () => {
       const mq = Number($('f-mq-num').value);
+      setInvalid('f-mq-num', false);
       if (!mq || mq < 15) {
         showError('err-3', 'Inserisci una metratura valida (almeno 15 mq).');
+        setInvalid('f-mq-num', true);
         $('f-mq-num').focus();
         return;
       }
@@ -1633,23 +1921,23 @@
       const tel = $('f-tel').value.trim();
       const gdpr = $('f-gdpr').checked;
 
-      ['f-nome', 'f-email', 'f-tel'].forEach(id => $(id).classList.remove('invalid'));
+      ['f-nome', 'f-email', 'f-tel'].forEach(id => setInvalid(id, false));
 
       if (nome.length < 3 || !nome.includes(' ')) {
         showError('err-4', 'Inserisci sia il nome che il cognome.');
-        $('f-nome').classList.add('invalid');
+        setInvalid('f-nome', true);
         $('f-nome').focus();
         return;
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         showError('err-4', 'Controlla l\'indirizzo email: sembra incompleto.');
-        $('f-email').classList.add('invalid');
+        setInvalid('f-email', true);
         $('f-email').focus();
         return;
       }
       if (tel.replace(/\D/g, '').length < 8) {
         showError('err-4', 'Inserisci un numero di telefono valido.');
-        $('f-tel').classList.add('invalid');
+        setInvalid('f-tel', true);
         $('f-tel').focus();
         return;
       }
@@ -1700,6 +1988,13 @@
       };
       capturedLeads.push(payload);
 
+      const waMsg = encodeURIComponent(
+        `Ciao ${CONFIG.BRAND_NAME}, ho richiesto la valutazione per casa mia (${formState.tipologia}, ${formState.metratura} mq, ${formState.locali} locali, ${formState.camere} camere, ${formState.bagni} bagni, ${formState.piano} in ${formState.localita} — ${dotSummary.compactStr}). Vorrei fissare una valutazione precisa.`
+      );
+      const waHref = CONFIG.WHATSAPP_NUMBER
+        ? `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${waMsg}`
+        : `https://wa.me/?text=${waMsg}`;
+
       // Mostra subito la stima: l'invio email avviene in background
       $('res-range').textContent = `${fmtEUR(val.stima_min)} — ${fmtEUR(val.stima_max)}`;
       $('res-mid').innerHTML = `Stima media: <strong>${fmtEUR(val.stima_media)}</strong> (circa € ${val.euro_mq.toLocaleString('it-IT')}/mq)`;
@@ -1709,6 +2004,8 @@
       $('sum-tipo').textContent = `${formState.tipologia} · ${formState.metratura} mq · ${formState.locali} locali · ${formState.camere === '1' ? '1 cam.' : formState.camere + ' cam.'} · ${formState.bagni} ${formState.bagni === '1' ? 'bagno' : 'bagni'} · ${formState.piano}`;
       $('sum-dotazioni').textContent = dotSummary.compactStr;
       $('res-nome').textContent = formState.nome_cognome.split(' ')[0];
+      $('btn-wa-cta').href = waHref;
+      $('email-alert').classList.add('hidden');
       goToStep(5);
 
       let webhookMsg = 'Modalità locale';
@@ -1788,15 +2085,6 @@
         });
       }
 
-      $('res-range').textContent = `${fmtEUR(val.stima_min)} — ${fmtEUR(val.stima_max)}`;
-      $('res-mid').innerHTML = `Stima media: <strong>${fmtEUR(val.stima_media)}</strong> (circa € ${val.euro_mq.toLocaleString('it-IT')}/mq)`;
-      $('res-fonte').textContent = val.fonte;
-      $('sum-loc').textContent = `${formState.comune} — ${formState.quartiere}`;
-      $('sum-ind').textContent = `${formState.indirizzo}${formState.cap ? ' (' + formState.cap + ')' : ''}`;
-      $('sum-tipo').textContent = `${formState.tipologia} · ${formState.metratura} mq · ${formState.locali} locali · ${formState.camere === '1' ? '1 cam.' : formState.camere + ' cam.'} · ${formState.bagni} ${formState.bagni === '1' ? 'bagno' : 'bagni'} · ${formState.piano}`;
-      $('sum-dotazioni').textContent = dotSummary.compactStr;
-      $('res-nome').textContent = formState.nome_cognome.split(' ')[0];
-
       const alertEl = $('email-alert');
       if (emailAlertMsg) {
         alertEl.textContent = emailAlertMsg;
@@ -1805,20 +2093,11 @@
         alertEl.classList.add('hidden');
       }
 
-      const waMsg = encodeURIComponent(
-        `Ciao ${CONFIG.BRAND_NAME}, ho richiesto la valutazione per casa mia (${formState.tipologia}, ${formState.metratura} mq, ${formState.locali} locali, ${formState.camere} camere, ${formState.bagni} bagni, ${formState.piano} in ${formState.localita} — ${dotSummary.compactStr}). Vorrei fissare una valutazione precisa.`
-      );
-      $('btn-wa-cta').href = CONFIG.WHATSAPP_NUMBER
-        ? `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${waMsg}`
-        : `https://wa.me/?text=${waMsg}`;
-
       if (CONFIG.SHOW_TEST_PREVIEW) {
         $('dev-panel').classList.remove('hidden');
         $('webhook-status').textContent = webhookMsg;
         $('dev-json').textContent = JSON.stringify(payload, null, 2);
       }
-
-      goToStep(5);
     });
 
     $('btn-restart').addEventListener('click', () => goToStep(1));
