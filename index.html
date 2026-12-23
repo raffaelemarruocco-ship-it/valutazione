@@ -36,6 +36,28 @@
       -webkit-font-smoothing: antialiased;
     }
 
+
+    /* Sfondo con foto Raffaele sfocata */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/jpeg;base64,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");
+      background-size: min(520px, 92vw) auto;
+      background-repeat: no-repeat;
+      background-position: center 12%;
+      filter: none;
+      opacity: 0.9;
+      z-index: -2;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15,35,66,0.18), rgba(243,245,248,0.45));
+      z-index: -1;
+    }
+
     .container {
       max-width: 680px;
       margin: 0 auto;
@@ -197,9 +219,13 @@
       color: #FFFFFF;
     }
 
-    .step-label { display: none; }
+    .step-label { display: inline; font-size: 12px; }
     @media (min-width: 480px) {
-      .step-label { display: inline; }
+      .step-label { font-size: 13px; }
+    }
+    @media (max-width: 400px) {
+      .step-chip { flex-direction: column; gap: 3px; }
+      .step-label { font-size: 11px; }
     }
 
     .progress-bar {
@@ -373,7 +399,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-bottom: 14px;
     }
     .mq-stepper {
@@ -399,7 +426,7 @@
     .step-circle:hover { border-color: var(--rm-navy); background: var(--rm-gold-bg); }
 
     .mq-input {
-      width: 96px !important;
+      width: 82px !important;
       min-height: 44px !important;
       text-align: center;
       font-size: 20px !important;
@@ -745,6 +772,47 @@
       color: var(--rm-muted);
     }
 
+    .preset-note {
+      margin: 0 0 18px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--rm-gold-bg);
+      border: 1px solid rgba(176, 134, 53, 0.35);
+      font-size: 14px;
+      color: var(--rm-ink);
+    }
+    .piano-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 560px) {
+      .piano-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .privacy-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(11, 22, 40, 0.55);
+    }
+    .privacy-box {
+      background: var(--rm-surface);
+      border-radius: 16px;
+      max-width: 560px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px 22px;
+      font-size: 14.5px;
+      color: var(--rm-muted);
+    }
+    .privacy-box h2 { margin: 0 0 12px; font-size: 20px; color: var(--rm-navy); }
+    .privacy-box h3 { margin: 16px 0 6px; font-size: 15px; color: var(--rm-navy); }
+    .privacy-box p { margin: 0 0 8px; }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -758,7 +826,7 @@
         <span class="brand-text">R.M. Real Asset</span>
       </div>
       <h1>Scopri quanto vale casa tua</h1>
-      <p>Rispondi a 4 semplici domande e ricevi subito una stima indicativa gratuita del tuo immobile.</p>
+      <p>Rispondi a 4 semplici domande: al termine, lasciando nome, email e telefono, sblocchi subito la stima indicativa gratuita del tuo immobile.</p>
       <div class="trust-strip">
         <span><i class="check">✓</i> Gratuito</span>
         <span><i class="check">✓</i> 1 minuto</span>
@@ -858,6 +926,7 @@
       <section class="step-panel hidden" id="step-2">
         <h2 class="step-title">2. Che tipo di immobile vuoi vendere?</h2>
         <p class="step-help">Tocca la scheda che corrisponde a casa tua.</p>
+        <p class="preset-note">Attenzione: alcune opzioni sono già preselezionate. Controlla che corrispondano davvero a casa tua prima di continuare.</p>
 
         <div class="grid-types" id="tipo-group">
           <button type="button" class="option-card selected" data-tipo="Appartamento">
@@ -913,6 +982,7 @@
       <section class="step-panel hidden" id="step-3">
         <h2 class="step-title">3. Quanto è grande e quante camere ha?</h2>
         <p class="step-help">Anche una misura approssimativa va benissimo.</p>
+        <p class="preset-note">Metratura, camere, condizioni e dotazioni sono preselezionati: correggili in base a casa tua, la stima dipende da questi dati.</p>
 
         <div class="field">
           <label class="field-label" for="f-mq-num">Metratura (metri quadrati) *</label>
@@ -923,7 +993,7 @@
                 <button type="button" class="step-circle" id="mq-minus" aria-label="Diminuisci di 5 mq">−</button>
                 <input id="f-mq-num" type="number" min="15" max="1000" step="5" value="95" class="mq-input mono" />
                 <button type="button" class="step-circle" id="mq-plus" aria-label="Aumenta di 5 mq">+</button>
-                <span style="font-weight:800; color:var(--rm-navy);">mq</span>
+                <span style="font-weight:800; color:var(--rm-navy); flex-shrink:0;">mq</span>
               </div>
             </div>
             <input id="f-mq-range" type="range" min="25" max="350" step="5" value="95" />
@@ -943,6 +1013,38 @@
             <button type="button" class="room-btn" data-camere="3">3</button>
             <button type="button" class="room-btn" data-camere="4">4</button>
             <button type="button" class="room-btn" data-camere="5+">5+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Locali totali *</span>
+          <div class="rooms-grid" id="locali-group">
+            <button type="button" class="room-btn" data-locali="1">1</button>
+            <button type="button" class="room-btn" data-locali="2">2</button>
+            <button type="button" class="room-btn selected" data-locali="3">3</button>
+            <button type="button" class="room-btn" data-locali="4">4</button>
+            <button type="button" class="room-btn" data-locali="5+">5+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Bagni *</span>
+          <div class="rooms-grid" id="bagni-group">
+            <button type="button" class="room-btn selected" data-bagni="1">1</button>
+            <button type="button" class="room-btn" data-bagni="2">2</button>
+            <button type="button" class="room-btn" data-bagni="3">3</button>
+            <button type="button" class="room-btn" data-bagni="4">4</button>
+            <button type="button" class="room-btn" data-bagni="5+">5+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Piano *</span>
+          <div class="piano-grid" id="piano-group">
+            <button type="button" class="cond-btn" data-piano="Piano terra">Piano terra</button>
+            <button type="button" class="cond-btn selected" data-piano="Piano intermedio">Intermedio</button>
+            <button type="button" class="cond-btn" data-piano="Ultimo piano">Ultimo piano</button>
+            <button type="button" class="cond-btn" data-piano="Attico">Attico</button>
           </div>
         </div>
 
@@ -1026,7 +1128,7 @@
           <label class="gdpr-box">
             <input id="f-gdpr" type="checkbox" required />
             <span>
-              Acconsento al trattamento dei dati da parte di <strong>R.M. Real Asset</strong> per ricevere la valutazione richiesta secondo la <a id="privacy-link" href="#privacy" style="color:var(--rm-navy); font-weight:700;">Privacy Policy</a>. *
+              Acconsento al trattamento dei dati da parte di <strong>R.M. Real Asset</strong> per ricevere la valutazione richiesta secondo la <a id="privacy-link" href="#" style="color:var(--rm-navy); font-weight:700;">Privacy Policy</a>. *
             </span>
           </label>
 
@@ -1095,7 +1197,29 @@
 
     <p class="footer">
       © R.M. Real Asset · Valutazione online indicativa gratuita.
+      · <a href="#" id="privacy-link-footer" style="color:var(--rm-navy); font-weight:700;">Privacy Policy</a>
     </p>
+  </div>
+
+  <!-- Privacy Policy -->
+  <div class="privacy-modal hidden" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+    <div class="privacy-box">
+      <h2 id="privacy-title">Privacy Policy</h2>
+      <p>Ultimo aggiornamento: dicembre 2026.</p>
+      <h3>Titolare del trattamento</h3>
+      <p>R.M. Real Asset — Raffaele Marruocco, consulente immobiliare. Per qualsiasi richiesta sui tuoi dati puoi scrivere a raffaele.marruocco@gmail.com o contattarci su WhatsApp al 334 143 5692.</p>
+      <h3>Quali dati raccogliamo</h3>
+      <p>Nome e cognome, email, numero di telefono e le informazioni sull'immobile che inserisci nel modulo di valutazione (comune, quartiere, indirizzo, caratteristiche dell'immobile).</p>
+      <h3>Perché li usiamo</h3>
+      <p>Solo per fornirti la valutazione richiesta e ricontattarti, senza impegno, per un'eventuale valutazione commerciale puntuale dell'immobile. Non cediamo i tuoi dati a terzi per finalità di marketing.</p>
+      <h3>Base giuridica e conservazione</h3>
+      <p>Il trattamento avviene sulla base del consenso che esprimi spuntando la casella nel modulo. Conserviamo i dati per il tempo necessario a gestire la richiesta e gli eventuali rapporti successivi; puoi revocare il consenso in qualsiasi momento.</p>
+      <h3>I tuoi diritti</h3>
+      <p>Puoi chiedere in qualsiasi momento accesso, rettifica, cancellazione o limitazione dei tuoi dati, e opporti al trattamento, scrivendo ai contatti indicati sopra.</p>
+      <div class="nav-bar">
+        <button type="button" class="btn btn-next" id="privacy-close">Ho capito, chiudi</button>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -1111,7 +1235,7 @@
       WEBHOOK_URL: '',
       // Numero WhatsApp con prefisso senza + (es. '393331234567')
       WHATSAPP_NUMBER: '393341435692',
-      PRIVACY_URL: '#privacy',
+      PRIVACY_URL: '', // Privacy gestita con modale in pagina
       // Imposta false quando pubblichi sulla landing page reale
       SHOW_TEST_PREVIEW: false,
       // Valori medi indicativi €/mq di fallback quando il comune/quartiere non è in tabella specifica
@@ -1215,6 +1339,9 @@
       tipologia: 'Appartamento',
       metratura: 95,
       camere: '2',
+      locali: '3',
+      bagni: '1',
+      piano: 'Piano intermedio',
       stato: 'Buono stato',
       dotazioni: {
         ascensore: true,
@@ -1252,7 +1379,21 @@
     const $ = (id) => document.getElementById(id);
     const fmtEUR = (n) => '€ ' + (Math.round(n / 1000) * 1000).toLocaleString('it-IT');
 
-    $('privacy-link').href = CONFIG.PRIVACY_URL;
+    // Privacy: modale in pagina (il link non è più un segnaposto)
+    function openPrivacy(e) {
+      if (e) e.preventDefault();
+      $('privacy-modal').classList.remove('hidden');
+    }
+    function closePrivacy() { $('privacy-modal').classList.add('hidden'); }
+    $('privacy-link').addEventListener('click', openPrivacy);
+    $('privacy-link-footer').addEventListener('click', openPrivacy);
+    $('privacy-close').addEventListener('click', closePrivacy);
+    $('privacy-modal').addEventListener('click', (e) => {
+      if (e.target === $('privacy-modal')) closePrivacy();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePrivacy();
+    });
 
     function showError(id, msg) {
       const el = $(id);
@@ -1292,7 +1433,7 @@
 
       if (stepNum === 4) {
         const camTxt = formState.camere === '1' ? '1 camera' : `${formState.camere} camere`;
-        $('ready-recap').textContent = `${formState.tipologia} · ${formState.metratura} mq · ${camTxt} · ${formState.comune} (${formState.quartiere})`;
+        $('ready-recap').textContent = `${formState.tipologia} · ${formState.metratura} mq · ${formState.locali} locali · ${camTxt} · ${formState.bagni} ${formState.bagni === '1' ? 'bagno' : 'bagni'} · ${formState.piano} · ${formState.comune} (${formState.quartiere})`;
       }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1343,6 +1484,8 @@
       const parkRule = PARKING_FACTORS[formState.parcheggio] || PARKING_FACTORS['Assente'];
       const totalFeatureFactor = Math.max(0.75, Math.min(1.32, 1 + amenityDelta + parkRule.pct));
 
+      // Nota: locali, bagni e piano sono raccolti per la valutazione puntuale e NON
+      // modificano il calcolo parametrico (nessun coefficiente inventato).
       const unitPriceSqm = baseSqm * (TYPE_MULTIPLIERS[formState.tipologia] || 1) * (CONDITION_MULTIPLIERS[formState.stato] || 1) * sizeFactor * totalFeatureFactor;
       const parkingCapitalValue = baseSqm * parkRule.eqSqm;
       const mid = (unitPriceSqm * sqm) + parkingCapitalValue;
@@ -1375,6 +1518,9 @@
     bindGroup('zona-group', 'data-zona', (v) => { formState.zona = v; });
     bindGroup('tipo-group', 'data-tipo', (v) => { formState.tipologia = v; }, 3);
     bindGroup('camere-group', 'data-camere', (v) => { formState.camere = v; });
+    bindGroup('locali-group', 'data-locali', (v) => { formState.locali = v; });
+    bindGroup('bagni-group', 'data-bagni', (v) => { formState.bagni = v; });
+    bindGroup('piano-group', 'data-piano', (v) => { formState.piano = v; });
     bindGroup('stato-group', 'data-stato', (v) => { formState.stato = v; });
     bindGroup('parcheggio-group', 'data-parking', (v) => { formState.parcheggio = v; });
 
@@ -1406,6 +1552,17 @@
     });
     $('mq-minus').addEventListener('click', () => setMq(formState.metratura - 5));
     $('mq-plus').addEventListener('click', () => setMq(formState.metratura + 5));
+
+    // Pulizia errori appena l'utente corregge un campo
+    [['f-comune','err-1'],['f-quartiere','err-1'],['f-indirizzo','err-1'],['f-cap','err-1'],
+     ['f-mq-num','err-3'],
+     ['f-nome','err-4'],['f-email','err-4'],['f-tel','err-4']].forEach(([fid, eid]) => {
+      $(fid).addEventListener('input', () => {
+        $(fid).classList.remove('invalid');
+        showError(eid, '');
+      });
+    });
+    $('f-gdpr').addEventListener('change', () => showError('err-4', ''));
 
     // Step navigation
     $('next-1').addEventListener('click', () => {
@@ -1524,6 +1681,9 @@
         tipologia: formState.tipologia,
         metratura_mq: formState.metratura,
         numero_camere: formState.camere,
+        locali_totali: formState.locali,
+        bagni: formState.bagni,
+        piano: formState.piano,
         stato_immobile: formState.stato,
         ascensore: formState.dotazioni.ascensore ? 'Presente' : 'Assente',
         riscaldamento: formState.dotazioni.riscaldamento ? 'Presente' : 'Assente',
@@ -1540,13 +1700,24 @@
       };
       capturedLeads.push(payload);
 
+      // Mostra subito la stima: l'invio email avviene in background
+      $('res-range').textContent = `${fmtEUR(val.stima_min)} — ${fmtEUR(val.stima_max)}`;
+      $('res-mid').innerHTML = `Stima media: <strong>${fmtEUR(val.stima_media)}</strong> (circa € ${val.euro_mq.toLocaleString('it-IT')}/mq)`;
+      $('res-fonte').textContent = val.fonte;
+      $('sum-loc').textContent = `${formState.comune} — ${formState.quartiere}`;
+      $('sum-ind').textContent = `${formState.indirizzo}${formState.cap ? ' (' + formState.cap + ')' : ''}`;
+      $('sum-tipo').textContent = `${formState.tipologia} · ${formState.metratura} mq · ${formState.locali} locali · ${formState.camere === '1' ? '1 cam.' : formState.camere + ' cam.'} · ${formState.bagni} ${formState.bagni === '1' ? 'bagno' : 'bagni'} · ${formState.piano}`;
+      $('sum-dotazioni').textContent = dotSummary.compactStr;
+      $('res-nome').textContent = formState.nome_cognome.split(' ')[0];
+      goToStep(5);
+
       let webhookMsg = 'Modalità locale';
       let emailAlertMsg = '';
       const isHttpOrigin = window.location.protocol === 'http:' || window.location.protocol === 'https:';
 
       if (CONFIG.NOTIFICATION_EMAIL || CONFIG.WEBHOOK_URL) {
         $('btn-submit').disabled = true;
-        $('btn-submit').textContent = 'Calcolo in corso...';
+        $('btn-submit').textContent = 'Mostra la valutazione →';
         try {
           if (CONFIG.NOTIFICATION_EMAIL) {
             if (!isHttpOrigin) {
@@ -1569,6 +1740,9 @@
                 'Tipologia': formState.tipologia,
                 'Metratura': `${formState.metratura} mq`,
                 'Camere': formState.camere,
+                'Locali totali': formState.locali,
+                'Bagni': formState.bagni,
+                'Piano': formState.piano,
                 'Condizioni': formState.stato,
                 'Ascensore': payload.ascensore,
                 'Riscaldamento': payload.riscaldamento,
@@ -1619,7 +1793,7 @@
       $('res-fonte').textContent = val.fonte;
       $('sum-loc').textContent = `${formState.comune} — ${formState.quartiere}`;
       $('sum-ind').textContent = `${formState.indirizzo}${formState.cap ? ' (' + formState.cap + ')' : ''}`;
-      $('sum-tipo').textContent = `${formState.tipologia} · ${formState.metratura} mq · ${formState.camere === '1' ? '1 cam.' : formState.camere + ' cam.'}`;
+      $('sum-tipo').textContent = `${formState.tipologia} · ${formState.metratura} mq · ${formState.locali} locali · ${formState.camere === '1' ? '1 cam.' : formState.camere + ' cam.'} · ${formState.bagni} ${formState.bagni === '1' ? 'bagno' : 'bagni'} · ${formState.piano}`;
       $('sum-dotazioni').textContent = dotSummary.compactStr;
       $('res-nome').textContent = formState.nome_cognome.split(' ')[0];
 
@@ -1632,7 +1806,7 @@
       }
 
       const waMsg = encodeURIComponent(
-        `Ciao ${CONFIG.BRAND_NAME}, ho richiesto la valutazione per casa mia (${formState.tipologia}, ${formState.metratura} mq, ${formState.camere} camere in ${formState.localita} — ${dotSummary.compactStr}). Vorrei fissare una valutazione precisa.`
+        `Ciao ${CONFIG.BRAND_NAME}, ho richiesto la valutazione per casa mia (${formState.tipologia}, ${formState.metratura} mq, ${formState.locali} locali, ${formState.camere} camere, ${formState.bagni} bagni, ${formState.piano} in ${formState.localita} — ${dotSummary.compactStr}). Vorrei fissare una valutazione precisa.`
       );
       $('btn-wa-cta').href = CONFIG.WHATSAPP_NUMBER
         ? `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${waMsg}`
@@ -1651,13 +1825,13 @@
 
     $('btn-dl-leads').addEventListener('click', () => {
       if (!capturedLeads.length) return;
-      const headers = ['Data/Ora', 'Nome e Cognome', 'Email', 'Telefono', 'Comune', 'Quartiere/Zona', 'Indirizzo', 'CAP', 'Contesto', 'Tipologia', 'Metratura (mq)', 'Camere', 'Stato', 'Ascensore', 'Riscaldamento', 'Terrazzo', 'Portineria', 'Box/Posto Auto', 'Stima Min', 'Stima Max', 'Euro/mq'];
+      const headers = ['Data/Ora', 'Nome e Cognome', 'Email', 'Telefono', 'Comune', 'Quartiere/Zona', 'Indirizzo', 'CAP', 'Contesto', 'Tipologia', 'Metratura (mq)', 'Camere', 'Locali', 'Bagni', 'Piano', 'Stato', 'Ascensore', 'Riscaldamento', 'Terrazzo', 'Portineria', 'Box/Posto Auto', 'Stima Min', 'Stima Max', 'Euro/mq'];
       const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
       const rows = [headers.join(';')];
       capturedLeads.forEach(l => {
         rows.push([
           l.data_ora, l.nome_cognome, l.email, l.telefono, l.comune, l.quartiere_zona, l.indirizzo, l.cap,
-          l.contesto_via, l.tipologia, l.metratura_mq, l.numero_camere, l.stato_immobile,
+          l.contesto_via, l.tipologia, l.metratura_mq, l.numero_camere, l.locali_totali, l.bagni, l.piano, l.stato_immobile,
           l.ascensore, l.riscaldamento, l.terrazzo, l.portineria, l.box_posto_auto,
           l.stima_min_eur, l.stima_max_eur, l.stima_euro_mq
         ].map(esc).join(';'));
